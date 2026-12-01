@@ -1,6 +1,6 @@
 # Nilsby IK Innebandy
 
-Klubbens kommande webbplats, byggd med SolidStart och förberedd för Cloudflare Pages SSR.
+Klubbens kommande webbplats, byggd med SolidStart och driftsatt som en Cloudflare Worker (SSR + statiska filer).
 
 ## Kom igång
 
@@ -9,7 +9,11 @@ npm install
 npm run dev
 ```
 
-Skapa en produktionsbuild med `npm run build`. Cloudflares SolidStart-guide anger Pages-inställningarna `npm run build` och `dist` som build-katalog.
+Skapa en produktionsbuild med `npm run build`. Bygget använder Nitros preset `cloudflare-module` och genererar `.output/server/wrangler.json`, så `npx wrangler deploy` hittar konfigurationen utan egen wrangler-fil.
+
+Cloudflare Workers Builds: build command `npm run build`, deploy command `npx wrangler deploy`.
+
+Förhandsgranska produktionsbygget lokalt med `npx wrangler dev` efter `npm run build`.
 
 ## Innehåll
 
@@ -20,7 +24,7 @@ Startsidan hämtar aktuell eller kommande match, serietabellen och Nilsby IK:s t
 1. Byt exempelprodukter och priser mot klubbens fastställda sortiment.
 2. Koppla en riktig Swish-betalningslösning när betalningsuppgifter och beställningsflöde är bestämda.
 3. Skapa ett tomt GitHub-repo, lägg till dess URL som `origin` och pusha `main`.
-4. Anslut GitHub-repot till Cloudflare Pages och koppla `nilsbyikinnebandy.se` när domänen är redo.
+4. Anslut GitHub-repot till Cloudflare Workers och koppla `nilsbyikinnebandy.se` när domänen är redo.
 
 ## Git
 
