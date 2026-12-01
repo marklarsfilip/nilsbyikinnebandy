@@ -1,3 +1,506 @@
-:root{font-family:"DM Sans",sans-serif;color:#171914;background:#f1f0e9;font-synthesis:none;text-rendering:optimizeLegibility;--ink:#171914;--yellow:#f3d525;--paper:#f1f0e9;--muted:#75766e}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0}a{color:inherit;text-decoration:none}.site-shell{max-width:1600px;margin:0 auto;overflow:hidden;background:var(--paper)}.topbar{height:82px;padding:0 6.5%;display:flex;align-items:center;justify-content:space-between;background:var(--paper)}.brand{display:flex;align-items:center;gap:11px}.brand-mark{width:42px;height:42px;background:var(--yellow);display:grid;place-items:center;font:900 17px/1 "Barlow Condensed",sans-serif;letter-spacing:-1px;transform:skew(-7deg)}.brand-mark span{color:#fff}.brand-name{font:800 15px/1 "Barlow Condensed",sans-serif;letter-spacing:1px}.brand-name small{display:block;font:600 9px/1.5 "DM Sans",sans-serif;letter-spacing:2px}.topbar nav{display:flex;gap:36px}.topbar nav a,.ticket-link{font-size:10px;font-weight:700;letter-spacing:1.2px}.topbar nav a:hover,.ticket-link:hover{color:#8a7800}.ticket-link{border-bottom:1px solid var(--ink);padding-bottom:7px}.ticket-link span{margin-left:14px}.hero{min-height:610px;background:#1c201b;color:white;padding:90px 10% 48px;position:relative;isolation:isolate;overflow:hidden}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,18,15,.93),rgba(15,18,15,.5) 61%,rgba(15,18,15,.1)),radial-gradient(ellipse at 74% 45%,#687054 0,transparent 47%);z-index:-2}.hero:after{content:"";position:absolute;width:52vw;height:52vw;border:1px solid rgba(243,213,37,.16);border-radius:50%;right:-7vw;top:-10vw;box-shadow:0 0 0 50px rgba(243,213,37,.025),0 0 0 110px rgba(243,213,37,.025);z-index:-1}.hero-texture{position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 37px,rgba(255,255,255,.018) 38px 39px);z-index:-1;mask-image:linear-gradient(90deg,transparent,black)}.hero-copy{max-width:610px}.eyebrow{font-size:10px;letter-spacing:2px;font-weight:700;margin:0 0 19px;color:var(--yellow)}.live-dot{display:inline-block;width:7px;height:7px;background:var(--yellow);border-radius:50%;margin-right:9px;box-shadow:0 0 11px var(--yellow)}h1,h2,h3,p{margin-top:0}.hero h1,.section-heading h2,.club-copy h2,.merch-teaser h2{font:900 clamp(66px,9vw,124px)/.78 "Barlow Condensed",sans-serif;letter-spacing:-3px;margin:0 0 29px}.hero h1 em,.section-heading h2 em,.club-copy h2 em,.merch-teaser h2 em{font-style:normal;color:var(--yellow)}.hero-sub{font-size:14px;line-height:1.8;color:#d4d5ce;margin-bottom:27px}.button{display:inline-flex;gap:31px;align-items:center;padding:15px 18px;font-size:10px;font-weight:800;letter-spacing:1.2px}.button-yellow{background:var(--yellow);color:var(--ink)}.button span{font-size:16px}.hero-side-note{position:absolute;right:6.5%;top:50%;writing-mode:vertical-rl;transform:rotate(180deg);font-size:9px;letter-spacing:2px;color:#c5c7bf}.hero-side-note span{color:var(--yellow);padding:13px 0}.hero-stamp{position:absolute;right:16%;top:26%;width:160px;height:160px;border:1px solid rgba(243,213,37,.8);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;transform:rotate(12deg);color:var(--yellow);font-family:"Barlow Condensed",sans-serif}.hero-stamp>span{font-size:14px;letter-spacing:4px}.hero-stamp b{font-size:60px;line-height:.8}.hero-stamp small{text-align:center;font:700 8px/1.4 "DM Sans",sans-serif;letter-spacing:1.5px;margin-top:8px}.hero-bottom{position:absolute;bottom:24px;left:10%;right:10%;display:flex;justify-content:space-between;font-size:8px;letter-spacing:1.5px;color:#a6a89f}.match-strip{background:var(--yellow);display:grid;grid-template-columns:1fr 1.55fr 1.2fr 40px;align-items:center;padding:26px 9%;gap:20px}.match-label,.match-info,.match-teams{font-size:10px;font-weight:700;letter-spacing:1px}.mini-line{display:inline-block;width:22px;height:2px;background:var(--ink);vertical-align:middle;margin-right:9px}.match-teams{display:flex;align-items:center;gap:15px;font-family:"Barlow Condensed",sans-serif;font-size:21px;font-weight:800;letter-spacing:.3px}.match-teams b{font:700 10px "DM Sans",sans-serif;opacity:.55}.match-teams .muted{opacity:.48}.match-info{display:flex;align-items:center;gap:12px;font-size:9px}.match-info i{width:3px;height:3px;background:var(--ink);border-radius:50%}.match-arrow{font-size:20px}.section-pad{padding:88px 10% 96px}.season-section{background:var(--paper)}.section-heading{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:39px}.dark-eyebrow{color:#75766e}.section-heading h2,.club-copy h2,.merch-teaser h2{font-size:clamp(48px,6vw,76px);line-height:.82;letter-spacing:-1px;margin:0}.section-heading h2 em,.merch-teaser h2 em{color:#77786e}.section-intro{font-size:12px;line-height:1.8;color:#75766e;margin-bottom:1px}.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.data-card{background:#fff;padding:25px 28px 17px;border:1px solid #e7e6df}.card-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e8e7e1;padding-bottom:15px;margin-bottom:12px}.card-head h3{font:800 20px "Barlow Condensed",sans-serif;letter-spacing:.7px;margin:0}.card-tag{font-size:8px;letter-spacing:1.1px;color:#818279}.table-head,.table-row{display:grid;grid-template-columns:42px 1fr 40px 32px;align-items:center}.table-head{height:29px;color:#8d8e86;font-size:8px;letter-spacing:1px}.table-row{min-height:43px;border-top:1px solid #eeede8;font-size:11px}.table-row>span:first-child,.scorer-rank{font:700 11px "Barlow Condensed",sans-serif;color:#85867d}.table-row strong{font-size:11px}.our-team{background:#fbf8df;margin:0 -9px;padding:0 9px;border-color:transparent}.our-team strong,.our-team>b{color:#746300}.data-note{margin:13px 0 0;color:#909188;font-size:9px}.scorer-row{display:grid;grid-template-columns:34px 1fr 47px 47px;align-items:center;min-height:49px;border-bottom:1px solid #eeede8;font-size:10px}.scorer-row strong{font-size:10px}.scorer-stat{text-align:center;font-weight:700}.scorer-stat small{display:block;font-size:7px;color:#898a82;letter-spacing:.8px;margin-top:2px}.club-band{background:#1c201b;color:#fff;display:grid;grid-template-columns:.8fr 2fr .4fr;align-items:center;padding:75px 10%;gap:24px}.club-number{align-self:start;color:var(--yellow);font:700 14px "Barlow Condensed",sans-serif}.club-number span{display:block;color:#8d9087;font:600 8px "DM Sans",sans-serif;letter-spacing:1.2px;margin-top:8px}.club-copy h2{font-size:clamp(49px,6vw,77px);margin-bottom:22px}.club-copy h2 em{color:var(--yellow)}.club-copy>p:last-child{max-width:430px;font-size:12px;line-height:1.8;color:#b4b6ae;margin:0}.round-link{border:1px solid #73766d;border-radius:50%;width:50px;height:50px;display:grid;place-items:center;font-size:20px;justify-self:end;transition:.2s}.round-link:hover{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}.merch-teaser{padding:70px 10%;display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:20px;background:#e8e7df;position:relative;overflow:hidden}.merch-teaser h2{font-size:57px}.merch-teaser>p{max-width:215px;font-size:12px;line-height:1.8;color:#686960;z-index:1}.merch-icon{font:900 66px/.8 "Barlow Condensed",sans-serif;color:rgba(23,25,20,.12);transform:rotate(-9deg)}.merch-icon span{color:rgba(243,213,37,.75)}footer{background:#171914;color:#aaa;padding:24px 6.5%;display:flex;align-items:center;justify-content:space-between;font-size:8px;letter-spacing:1.3px}.footer-brand{color:white}.footer-brand .brand-mark{width:33px;height:33px;font-size:14px}
+/* ---------- Tokens ---------- */
+:root {
+  --ink: #101d2d;
+  --ink-2: #1a2a3e;
+  --red: #d62839;
+  --red-hover: #b81e2e;
+  --red-light: #ff5a64;
+  --red-tint: #fdecee;
+  --brand-blue: #519cff;
+  --line: #e3e5e8;
+  --soft: #f4f5f7;
+  --muted: #5b6573;
+  --muted-dark: #aab4c1;
+  --white: #ffffff;
+  --display: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --gutter: clamp(20px, 6vw, 96px);
 
-@media(max-width:760px){.topbar{height:70px;padding:0 6%}.topbar nav{display:none}.ticket-link{font-size:9px}.hero{min-height:570px;padding:100px 7% 50px}.hero h1{font-size:clamp(65px,17vw,100px)}.hero-stamp{width:112px;height:112px;right:9%;top:12%;opacity:.65}.hero-stamp>span{font-size:10px}.hero-stamp b{font-size:43px}.hero-stamp small{font-size:6px}.hero-side-note{right:4%;font-size:7px}.hero-bottom{left:7%;right:7%;font-size:7px}.match-strip{grid-template-columns:1fr 35px;padding:22px 7%;gap:12px}.match-label{grid-column:1}.match-teams{grid-column:1;grid-row:2;font-size:19px}.match-info{grid-column:1;grid-row:3}.match-arrow{grid-column:2;grid-row:2}.section-pad{padding:66px 7%}.section-heading{display:block}.section-heading h2{margin-bottom:18px}.section-intro br{display:none}.stats-grid{grid-template-columns:1fr}.data-card{padding:21px 19px 15px}.club-band{padding:58px 7%;grid-template-columns:1fr 40px;gap:22px}.club-number{grid-column:1}.club-copy{grid-column:1}.club-copy h2{font-size:clamp(47px,12vw,68px)}.round-link{grid-column:2;grid-row:2}.merch-teaser{padding:56px 7%;grid-template-columns:1fr auto}.merch-teaser>p{grid-row:2}.merch-icon{grid-column:2;grid-row:1/3;font-size:48px}.merch-teaser h2{font-size:48px}footer{padding:22px 6%;gap:15px;flex-wrap:wrap}footer>span{font-size:7px}footer>span:last-child{margin-left:auto}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--white);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--white); }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p { margin-top: 0; }
+img { max-width: 100%; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+.site-shell { max-width: 1600px; margin: 0 auto; overflow: hidden; background: var(--white); }
+
+/* ---------- Shared type ---------- */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.dark-eyebrow { color: var(--red); }
+
+.hero h1, .section-heading h2, .club-copy h2, .page-heading h1 {
+  font-family: var(--display);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+  margin: 0;
+}
+.hero h1 em, .section-heading h2 em, .club-copy h2 em, .page-heading h1 em {
+  font-style: normal;
+  color: var(--red);
+}
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 52px;
+  padding: 0 24px;
+  font: 700 15px/1 "DM Sans", Arial, sans-serif;
+  letter-spacing: .3px;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.button span { font-size: 18px; line-height: 1; }
+.button-red, .button-blue, .button-yellow { background: var(--red); color: var(--white); }
+.button-red:hover, .button-blue:hover, .button-yellow:hover { background: var(--red-hover); }
+.button-ghost { background: transparent; color: var(--white); border: 1.5px solid rgba(255,255,255,.4); }
+.button-ghost:hover { border-color: var(--white); }
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--red);
+}
+.text-link:hover { color: var(--red-hover); text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- Header ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 84px;
+  padding: 0 var(--gutter);
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark { width: 44px; height: 44px; object-fit: contain; flex: none; }
+.brand-name { font: 800 19px/1 var(--display); letter-spacing: .5px; }
+.brand-name small { display: block; margin-top: 3px; font: 600 12px/1.2 "DM Sans", Arial, sans-serif; letter-spacing: 2px; color: var(--muted); }
+.topbar nav { display: flex; gap: 6px; }
+.topbar nav a {
+  padding: 10px 14px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 4px;
+}
+.topbar nav a:hover { background: var(--soft); }
+.topbar nav a.is-active { color: var(--red); }
+.cart-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  font-size: 15px;
+  font-weight: 600;
+  border: 1.5px solid var(--line);
+  border-radius: 4px;
+}
+.cart-nav:hover { border-color: var(--ink); }
+.cart-nav span {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 11px;
+  background: var(--red);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
+  min-height: 600px;
+  padding: 72px var(--gutter);
+  background: var(--ink);
+  color: var(--white);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 60% 70% at 78% 50%, rgba(214,40,57,.22), transparent 70%),
+    linear-gradient(180deg, var(--ink), #0b1522);
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 6px;
+  background: var(--red);
+}
+.hero-copy { min-width: 0; }
+.hero .eyebrow { color: var(--red-light); }
+.hero .hero-match-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: clamp(52px, 6.2vw, 96px);
+  line-height: .92;
+  overflow-wrap: anywhere;
+}
+.hero .hero-match-title em { color: var(--red-light); font-size: .5em; letter-spacing: 1px; }
+.hero-sub {
+  margin: 28px 0 32px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #d5dbe3;
+}
+.hero-sub strong { display: block; color: var(--white); font-size: 20px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.live-dot {
+  width: 9px; height: 9px; flex: none;
+  border-radius: 50%;
+  background: var(--red-light);
+  box-shadow: 0 0 0 4px rgba(255,90,100,.2);
+}
+.live-dot.is-live { animation: pulse 1.6s infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 8px rgba(255,90,100,0); } }
+
+.hero-media {
+  margin: 0;
+  min-width: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #0b1522;
+  box-shadow: 0 30px 80px rgba(0,0,0,.45);
+  aspect-ratio: 16 / 10;
+}
+.hero-media.is-poster { aspect-ratio: 1 / 1; justify-self: end; width: 100%; max-width: 620px; }
+.hero-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Season ---------- */
+.section-pad { padding: 96px var(--gutter); }
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+.section-heading h2, .club-copy h2 { font-size: clamp(48px, 6vw, 80px); line-height: .9; }
+.section-intro { max-width: 360px; margin: 0; font-size: 17px; color: var(--muted); }
+
+.stats-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; align-items: start; }
+.data-card {
+  background: var(--white);
+  padding: 28px 28px 24px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 4px;
+  border-bottom: 2px solid var(--ink);
+}
+.card-head h3 { margin: 0; font: 800 26px/1 var(--display); text-transform: uppercase; letter-spacing: .3px; }
+
+.table-head, .table-row { display: grid; grid-template-columns: 40px minmax(0,1fr) 44px 44px; align-items: center; }
+.scorer-head, .scorer-row { display: grid; grid-template-columns: 40px minmax(0,1fr) 48px 48px 48px; align-items: center; }
+.table-head, .scorer-head {
+  height: 40px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+.table-head span:nth-child(n+3), .table-row > :nth-child(n+3),
+.scorer-head span:nth-child(n+3), .scorer-row > :nth-child(n+3) { text-align: center; }
+.table-row, .scorer-row { min-height: 50px; border-top: 1px solid var(--line); font-size: 16px; }
+.table-row strong, .scorer-row strong { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.table-row > span:first-child, .scorer-rank { font-size: 15px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.table-row b, .scorer-points { font-weight: 800; }
+.our-team { background: var(--red-tint); margin: 0 -12px; padding: 0 12px; border-radius: 4px; border-top-color: transparent; }
+.our-team + .table-row { border-top-color: transparent; }
+.our-team strong, .our-team > b, .our-team > span:first-child { color: var(--red); }
+.scorer-stat { color: var(--muted); }
+.card-foot { margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.data-note { margin: 0; color: var(--muted); font-size: 14px; }
+
+/* ---------- Club band ---------- */
+.club-band {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 96px var(--gutter);
+  background: var(--ink);
+  color: var(--white);
+}
+.club-copy .eyebrow { color: var(--red-light); }
+.club-copy h2 { margin-bottom: 24px; }
+.club-copy h2 em { color: var(--red-light); }
+.club-copy p:last-child { max-width: 480px; margin: 0; font-size: 18px; color: #d5dbe3; }
+
+/* ---------- Footer ---------- */
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 32px var(--gutter);
+  background: #0b1522;
+  color: var(--muted-dark);
+  font-size: 14px;
+}
+.footer-brand { color: var(--white); }
+.footer-brand .brand-name small { color: var(--muted-dark); }
+.social-links { display: flex; gap: 24px; }
+.social-links a { color: var(--white); font-size: 15px; font-weight: 600; }
+.social-links a:hover { color: var(--red-light); }
+.social-links span { color: var(--red-light); }
+
+/* ---------- Sub pages ---------- */
+.page-content { background: var(--white); min-height: 62vh; padding-bottom: 96px; }
+.page-heading { padding: 72px var(--gutter) 40px; }
+.page-heading h1 { font-size: clamp(56px, 8vw, 104px); line-height: .9; margin-bottom: 20px; }
+.page-heading > p:last-of-type { max-width: 560px; margin: 0; font-size: 18px; color: var(--muted); }
+.page-heading > p.eyebrow:last-of-type { color: var(--red); font-size: 13px; }
+.compact-heading { padding-bottom: 28px; }
+.demo-label {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: var(--red-tint);
+  color: var(--red);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .5px;
+}
+
+.schedule-list { margin: 0 var(--gutter); border-top: 2px solid var(--ink); }
+.schedule-row {
+  display: grid;
+  grid-template-columns: 220px minmax(220px,1fr) minmax(170px,.6fr);
+  gap: 24px;
+  align-items: center;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+.schedule-date { font-size: 16px; font-weight: 600; }
+.schedule-teams { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 16px; align-items: center; }
+.schedule-teams strong { font: 800 24px/1.1 var(--display); text-transform: uppercase; }
+.schedule-teams strong:last-child { text-align: right; }
+.schedule-teams span { font-size: 18px; font-weight: 800; color: var(--red); white-space: nowrap; }
+.schedule-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; color: var(--muted); font-size: 14px; text-align: right; }
+.status-pill { padding: 5px 9px; border-radius: 4px; background: var(--soft); color: var(--ink); font-size: 12px; font-weight: 700; letter-spacing: .8px; }
+.status-live { background: var(--red); color: var(--white); }
+
+.empty-state { margin: 24px 0; padding: 24px; border-radius: 8px; background: var(--soft); font-size: 16px; }
+.table-wrap { margin: 0 var(--gutter); overflow-x: auto; }
+.table-wrap > .empty-state { margin: 0; }
+.standings-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 16px; white-space: nowrap; }
+.standings-table th, .standings-table td { padding: 16px 14px; border-bottom: 1px solid var(--line); }
+.standings-table thead th { font-size: 12px; letter-spacing: 1px; color: var(--muted); border-bottom: 2px solid var(--ink); }
+.standings-table tbody th { font-weight: 600; }
+.standings-table tbody tr.our-team { background: var(--red-tint); }
+.standings-table tbody tr.our-team th, .standings-table tbody tr.our-team td { color: var(--red); font-weight: 700; }
+.player-name-cell { display: flex; align-items: center; gap: 12px; }
+.player-name-cell img { width: 36px; height: 36px; object-fit: cover; border-radius: 50%; background: var(--soft); }
+.scorers-table td:last-child, .scorers-table th:last-child { font-weight: 700; color: var(--red); }
+
+.empty-state-card { margin: 0 var(--gutter); max-width: 760px; padding: 36px; border-radius: 8px; background: var(--soft); }
+.empty-state-card h2 { font: 800 32px/1 var(--display); text-transform: uppercase; }
+.empty-state-card p { font-size: 16px; color: var(--muted); }
+.empty-state-card .button { margin-top: 8px; }
+
+.product-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; margin: 0 var(--gutter); }
+.product-card { background: var(--white); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.product-art {
+  height: 280px;
+  display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 14px;
+  background: var(--soft);
+  font: 800 16px var(--display); letter-spacing: 2px;
+}
+.product-art-0 { background: var(--red); color: var(--white); }
+.product-art-1 { background: var(--ink); color: var(--white); }
+.product-art img { width: 96px; height: 96px; object-fit: contain; filter: drop-shadow(0 6px 14px rgba(0,0,0,.25)); }
+.product-copy { padding: 24px; }
+.product-title-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.product-title-row h2 { margin: 0; font: 800 28px var(--display); text-transform: uppercase; }
+.product-title-row strong { white-space: nowrap; font-size: 18px; }
+.product-copy > p { margin: 6px 0 20px; color: var(--muted); font-size: 14px; }
+.size-select { display: flex; align-items: center; justify-content: space-between; margin: 0 0 16px; font-size: 15px; font-weight: 600; }
+.size-select select { min-width: 90px; height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--white); color: var(--ink); font: inherit; }
+.product-copy .button { width: 100%; justify-content: space-between; }
+
+.cart-layout, .checkout-layout { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(260px,.7fr); gap: 40px; margin: 0 var(--gutter); }
+.cart-lines { border-top: 2px solid var(--ink); }
+.cart-line { display: grid; grid-template-columns: 64px minmax(120px,1fr) auto auto; gap: 20px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.cart-line > img { width: 60px; height: 60px; padding: 6px; object-fit: contain; border-radius: 6px; background: var(--soft); }
+.cart-line-info h2 { margin: 0 0 2px; font: 800 22px var(--display); text-transform: uppercase; }
+.cart-line-info p { margin: 0 0 4px; color: var(--muted); font-size: 14px; }
+.cart-line-info strong { font-size: 15px; }
+.quantity-control { display: flex; align-items: center; gap: 10px; }
+.quantity-control button, .remove-line { border: 1px solid var(--line); border-radius: 4px; background: var(--white); color: var(--ink); cursor: pointer; font: inherit; }
+.quantity-control button { width: 40px; height: 40px; font-size: 18px; }
+.quantity-control button:disabled { opacity: .4; cursor: default; }
+.quantity-control span { min-width: 20px; text-align: center; font-size: 16px; font-weight: 600; }
+.remove-line { padding: 8px 12px; font-size: 14px; }
+.remove-line:hover { border-color: var(--red); color: var(--red); }
+.cart-summary { align-self: start; padding: 28px; border-radius: 8px; background: var(--soft); }
+.cart-summary > p:first-child, .checkout-total { display: flex; justify-content: space-between; align-items: center; font-size: 15px; font-weight: 600; }
+.cart-summary > p:first-child strong, .checkout-total strong { font-size: 22px; }
+.summary-note { font-size: 14px; color: var(--muted); }
+.cart-summary .button { width: 100%; justify-content: space-between; }
+
+.checkout-form { display: flex; flex-direction: column; gap: 18px; }
+.checkout-form h2, .checkout-summary h2 { margin-bottom: 4px; font: 800 26px var(--display); text-transform: uppercase; }
+.checkout-form > label { display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600; }
+.checkout-form input:not([type=radio]) { height: 50px; padding: 0 14px; border: 1px solid #c9ced5; border-radius: 4px; background: var(--white); font: inherit; }
+.checkout-form input:not([type=radio]):focus { outline: 2px solid var(--red); outline-offset: 0; border-color: var(--red); }
+.payment-choice { border: 1px solid var(--line); border-radius: 6px; padding: 16px; }
+.payment-choice legend { padding: 0 6px; font-size: 13px; font-weight: 700; letter-spacing: .8px; }
+.payment-choice label { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; }
+.payment-choice label span { padding: 3px 8px; border-radius: 4px; background: var(--red-tint); color: var(--red); font-size: 12px; font-weight: 700; }
+.demo-notice { margin: 0; padding: 14px 16px; border-left: 4px solid var(--red); background: var(--red-tint); font-size: 15px; }
+.checkout-form > .button { justify-content: space-between; }
+.checkout-items { list-style: none; padding: 0; margin: 0; }
+.checkout-items li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.checkout-items strong { white-space: nowrap; }
+.checkout-total { padding-top: 16px; }
+.order-complete { margin-bottom: 32px; }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1080px) {
+  .topbar nav a { padding: 10px 10px; font-size: 14px; }
+  .hero { grid-template-columns: 1fr 1fr; min-height: 520px; }
+  .stats-grid { grid-template-columns: 1fr; }
+  .product-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 760px) {
+  .topbar {
+    height: auto;
+    flex-wrap: wrap;
+    row-gap: 0;
+    padding: 14px var(--gutter) 0;
+  }
+  .brand-mark { width: 38px; height: 38px; }
+  .brand-name { font-size: 17px; }
+  .brand-name small { font-size: 11px; }
+  .cart-nav { padding: 8px 12px; font-size: 14px; }
+  .topbar nav {
+    order: 3;
+    width: calc(100% + 2 * var(--gutter));
+    margin: 12px calc(-1 * var(--gutter)) 0;
+    padding: 0 var(--gutter);
+    gap: 4px;
+    border-top: 1px solid var(--line);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .topbar nav::-webkit-scrollbar { display: none; }
+  .topbar nav a {
+    flex: 1 0 auto;
+    padding: 14px 6px;
+    border-radius: 0;
+    text-align: center;
+    border-bottom: 3px solid transparent;
+  }
+  .topbar nav a:hover { background: none; }
+  .topbar nav a.is-active { border-bottom-color: var(--red); }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    min-height: 0;
+    padding: 28px var(--gutter) 48px;
+  }
+  .hero-media { order: -1; border-radius: 6px; }
+  .hero-media.is-poster { max-width: 420px; }
+  .hero .hero-match-title { font-size: clamp(44px, 13vw, 64px); }
+  .hero-sub { margin: 20px 0 24px; font-size: 17px; }
+  .hero-sub strong { font-size: 18px; }
+  .hero-actions .button { width: 100%; justify-content: space-between; }
+
+  .section-pad { padding: 64px var(--gutter); }
+  .section-heading { display: block; margin-bottom: 28px; }
+  .section-heading h2 { margin-bottom: 14px; }
+  .data-card { padding: 20px 16px 18px; }
+  .card-head h3 { font-size: 24px; }
+  .table-row, .scorer-row { font-size: 15px; }
+  .our-team { margin: 0 -8px; padding: 0 8px; }
+  .table-head, .table-row { grid-template-columns: 32px minmax(0,1fr) 36px 36px; }
+  .scorer-head, .scorer-row { grid-template-columns: 32px minmax(0,1fr) 36px 40px 36px; }
+
+  .club-band { flex-direction: column; align-items: flex-start; gap: 28px; padding: 64px var(--gutter); }
+  .club-band .button { width: 100%; justify-content: space-between; }
+
+  footer { flex-direction: column; align-items: flex-start; gap: 18px; padding: 32px var(--gutter); }
+
+  .page-content { padding-bottom: 64px; }
+  .page-heading { padding: 44px var(--gutter) 28px; }
+  .page-heading h1 { font-size: clamp(52px, 15vw, 80px); }
+  .page-heading > p:last-of-type { font-size: 16px; }
+  .schedule-row { grid-template-columns: 1fr; gap: 10px; padding: 20px 0; }
+  .schedule-date { font-size: 14px; color: var(--muted); }
+  .schedule-teams { gap: 10px; }
+  .schedule-teams strong { font-size: 21px; }
+  .schedule-meta { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 12px; text-align: left; }
+  .standings-table { font-size: 15px; }
+  .standings-table th, .standings-table td { padding: 13px 10px; }
+  .empty-state-card { padding: 24px; }
+  .product-grid { grid-template-columns: 1fr; }
+  .product-art { height: 220px; }
+  .cart-layout, .checkout-layout { grid-template-columns: 1fr; gap: 28px; }
+  .cart-line { grid-template-columns: 52px minmax(0,1fr) auto; gap: 12px; }
+  .cart-line > img { width: 52px; height: 52px; }
+  .remove-line { grid-column: 2 / 4; justify-self: end; }
+  .cart-summary { padding: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .live-dot.is-live { animation: none; }
+}

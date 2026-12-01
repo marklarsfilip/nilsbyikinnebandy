@@ -13,15 +13,14 @@ Skapa en produktionsbuild med `npm run build`. Cloudflares SolidStart-guide ange
 
 ## Innehåll
 
-Startsidan innehåller sektioner för nästa match, tabell, poängliga, klubben och framtida merch. Match- och statistikvärden är avsiktliga exempel/platshållare i väntan på verifierade laguppgifter och en datakälla.
+Startsidan hämtar aktuell eller kommande match, serietabellen och Nilsby IK:s topp tre i poängligan från SolidSport. Sidorna `/matcher`, `/tabell` och `/poangliga` visar hela matchflödet, tabellen respektive Nilsby-spelarnas poängstatistik. Merch, varukorg och checkout på `/merch`, `/varukorg` och `/checkout` använder tydligt märkta exempelprodukter och ett simulerat Swish-flöde utan betalning.
 
 ## Nästa steg
 
-1. Lägg in aktuell matchkalender, serie och spelarstatistik.
-2. Byt platshållare mot data från förbundets/seriens API när vi valt källa.
-3. Koppla merch-butik och betalning när sortiment och flöde är bestämda.
-4. Skapa ett tomt GitHub-repo, lägg till dess URL som `origin` och pusha `main`.
-5. Anslut GitHub-repot till Cloudflare Pages och koppla `nilsbyikinnebandy.se` när domänen är redo.
+1. Byt exempelprodukter och priser mot klubbens fastställda sortiment.
+2. Koppla en riktig Swish-betalningslösning när betalningsuppgifter och beställningsflöde är bestämda.
+3. Skapa ett tomt GitHub-repo, lägg till dess URL som `origin` och pusha `main`.
+4. Anslut GitHub-repot till Cloudflare Pages och koppla `nilsbyikinnebandy.se` när domänen är redo.
 
 ## Git
 

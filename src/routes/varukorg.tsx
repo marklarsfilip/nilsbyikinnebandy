@@ -1,0 +1,46 @@
+import { Title, Meta } from "@solidjs/meta";
+import { For, Show } from "solid-js";
+import { SiteLayout } from "../components/SiteLayout";
+import { useCart } from "../lib/cart";
+
+const price = (amount: number) => new Intl.NumberFormat("sv-SE", { style: "currency", currency: "SEK", maximumFractionDigits: 0 }).format(amount);
+
+export default function CartPage() {
+  const cart = useCart();
+
+  return (
+    <>
+      <Title>Varukorg — Nilsby IK Innebandy</Title>
+      <Meta name="description" content="Varukorg för Nilsby IK-merch." />
+      <SiteLayout>
+        <main class="page-content">
+          <section class="page-heading compact-heading">
+            <p class="eyebrow dark-eyebrow">MERCH</p>
+            <h1>VARU-<br /><em>KORG.</em></h1>
+          </section>
+          <Show when={cart.items().length > 0} fallback={<div class="empty-state-card"><h2>Varukorgen är tom.</h2><p>Se exempelprodukterna i merchbutiken.</p><a class="button button-blue" href="/merch">TILL MERCH <span>↗</span></a></div>}>
+            <div class="cart-layout">
+              <section class="cart-lines" aria-label="Varor i varukorgen">
+                <For each={cart.items()}>{(item) => <article class="cart-line">
+                  <img src="/images/nilsby-ik-logo.png" alt="" />
+                  <div class="cart-line-info"><h2>{item.name}</h2><p>{item.size ? `Storlek ${item.size}` : "En storlek"}</p><strong>{price(item.price)}</strong></div>
+                  <div class="quantity-control" aria-label={`Antal ${item.name}`}>
+                    <button aria-label="Minska antal" onClick={() => cart.setQuantity(item.id, item.size, item.quantity - 1)} disabled={item.quantity <= 1}>−</button>
+                    <span>{item.quantity}</span>
+                    <button aria-label="Öka antal" onClick={() => cart.setQuantity(item.id, item.size, item.quantity + 1)}>＋</button>
+                  </div>
+                  <button class="remove-line" onClick={() => cart.removeItem(item.id, item.size)}>Ta bort</button>
+                </article>}</For>
+              </section>
+              <aside class="cart-summary">
+                <p>SUMMA <strong>{price(cart.total())}</strong></p>
+                <p class="summary-note">Frakt ingår inte i demopriserna.</p>
+                <a class="button button-blue" href="/checkout">TILL CHECKOUT <span>→</span></a>
+              </aside>
+            </div>
+          </Show>
+        </main>
+      </SiteLayout>
+    </>
+  );
+}
