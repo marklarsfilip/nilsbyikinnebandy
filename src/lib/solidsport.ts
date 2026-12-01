@@ -19,6 +19,7 @@ export type SolidSportGame = {
 export type GamesResult = { games: SolidSportGame[]; unavailable: boolean };
 
 export const getGames = query(async (): Promise<GamesResult> => {
+  "use server";
   try {
     const response = await fetch(
       "https://solidsport.com/api/play_v1/timeline_objects/collections/games?company=nilsbyik&page=1&per_page=100&include_games_without_livestreams=true",
@@ -45,6 +46,7 @@ export type Standing = {
 };
 
 export const getStandings = query(async (): Promise<Standing[] | null> => {
+  "use server";
   try {
     const response = await fetch(
       "https://api.solidsport.com/v1/standings/getFromEventReferenceV2?externalSystemId=ibis_floorball&eventReference=44050",
@@ -76,6 +78,7 @@ export type PlayerStatsResult = {
 } | null;
 
 export const getNilsbyPlayerStats = query(async (): Promise<PlayerStatsResult> => {
+  "use server";
   try {
     const response = await fetch(
       "https://api.solidsport.com/v1/standings/event/44050/playerstats?externalSystem=ibis_floorball",
