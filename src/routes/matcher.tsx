@@ -1,7 +1,6 @@
 import { Title, Meta } from "@solidjs/meta";
 import { createAsync } from "@solidjs/router";
 import { For, Show } from "solid-js";
-import { SiteLayout } from "../components/SiteLayout";
 import { formatGameDate, getGames, sortGames } from "../lib/solidsport";
 
 export default function MatchesPage() {
@@ -13,7 +12,6 @@ export default function MatchesPage() {
     <>
       <Title>Matcher — Nilsby IK Innebandy</Title>
       <Meta name="description" content="Nilsby IK:s spelschema från SolidSport." />
-      <SiteLayout>
         <main class="page-content">
           <section class="page-heading">
             <p class="eyebrow">Säsongen 25/26</p>
@@ -46,7 +44,6 @@ export default function MatchesPage() {
             </Show>
           </section>
         </main>
-      </SiteLayout>
     </>
   );
 }

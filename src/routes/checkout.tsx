@@ -1,6 +1,5 @@
 import { Title, Meta } from "@solidjs/meta";
 import { createSignal } from "solid-js";
-import { SiteLayout } from "../components/SiteLayout";
 import { useCart } from "../lib/cart";
 
 const price = (amount: number) => new Intl.NumberFormat("sv-SE", { style: "currency", currency: "SEK", maximumFractionDigits: 0 }).format(amount);
@@ -21,7 +20,6 @@ export default function CheckoutPage() {
     <>
       <Title>Checkout — Nilsby IK Innebandy</Title>
       <Meta name="description" content="Demo-checkout för Nilsby IK-merch med Swish som tänkt betalningssätt." />
-      <SiteLayout>
         <main class="page-content checkout-page">
           <section class="page-heading compact-heading">
             <p class="eyebrow dark-eyebrow">MERCH · DEMO</p>
@@ -55,7 +53,6 @@ export default function CheckoutPage() {
             </div>
           )}
         </main>
-      </SiteLayout>
     </>
   );
 }

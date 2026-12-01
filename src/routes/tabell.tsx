@@ -1,7 +1,7 @@
 import { Title, Meta } from "@solidjs/meta";
 import { createAsync } from "@solidjs/router";
 import { For, Show } from "solid-js";
-import { SiteLayout } from "../components/SiteLayout";
+import { TeamLogo } from "../components/Avatars";
 import { getStandings } from "../lib/solidsport";
 
 export default function StandingsPage() {
@@ -11,7 +11,6 @@ export default function StandingsPage() {
     <>
       <Title>Tabell — Nilsby IK Innebandy</Title>
       <Meta name="description" content="Aktuell serietabell för Nilsby IK." />
-      <SiteLayout>
         <main class="page-content">
           <section class="page-heading">
             <p class="eyebrow dark-eyebrow">HERRAR DIVISION 5 VÄSTRA</p>
@@ -25,7 +24,7 @@ export default function StandingsPage() {
                 <tbody>
                   <For each={standings() ?? []}>{(row) =>
                     <tr class={row.subdomain === "nilsbyik" ? "our-team" : ""}>
-                      <td>{row.position}</td><th scope="row">{row.name}</th><td>{row.played}</td><td>{row.wins ?? "–"}</td><td>{row.draws ?? "–"}</td><td>{row.losses ?? "–"}</td><td>{row.goalsVsGoalsAgainst ?? "–"}</td><td>{row.goalsDifference ?? "–"}</td><td><strong>{row.points}</strong></td>
+                      <td>{row.position}</td><th scope="row"><span class="name-cell"><TeamLogo src={row.logo} /><span class="name">{row.name}</span></span></th><td>{row.played}</td><td>{row.wins ?? "–"}</td><td>{row.draws ?? "–"}</td><td>{row.losses ?? "–"}</td><td>{row.goalsVsGoalsAgainst ?? "–"}</td><td>{row.goalsDifference ?? "–"}</td><td><strong>{row.points}</strong></td>
                     </tr>
                   }</For>
                 </tbody>
@@ -33,7 +32,6 @@ export default function StandingsPage() {
             </Show>
           </section>
         </main>
-      </SiteLayout>
     </>
   );
 }

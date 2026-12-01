@@ -1,7 +1,6 @@
 import { Title, Meta } from "@solidjs/meta";
 import { For } from "solid-js";
 import { createSignal } from "solid-js";
-import { SiteLayout } from "../components/SiteLayout";
 import { useCart, type Product } from "../lib/cart";
 
 const products: Product[] = [
@@ -40,7 +39,6 @@ export default function MerchPage() {
     <>
       <Title>Merch — Nilsby IK Innebandy</Title>
       <Meta name="description" content="Nilsby IK-merch." />
-      <SiteLayout>
         <main class="page-content">
           <section class="page-heading merch-heading">
             <p class="eyebrow dark-eyebrow">NILSBY IK</p>
@@ -52,7 +50,6 @@ export default function MerchPage() {
             <For each={products}>{(product, index) => <ProductCard product={product} index={index()} />}</For>
           </section>
         </main>
-      </SiteLayout>
     </>
   );
 }

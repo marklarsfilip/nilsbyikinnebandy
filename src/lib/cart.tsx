@@ -22,6 +22,8 @@ export type CartLine = Product & { quantity: number; size?: string };
 type CartValue = {
   items: Accessor<CartLine[]>;
   count: Accessor<number>;
+  /** Increments every time something is added, so the UI can react (e.g. animate the cart icon). */
+  addedTick: Accessor<number>;
   total: Accessor<number>;
   addItem: (product: Product, size?: string) => void;
   setQuantity: (id: string, size: string | undefined, quantity: number) => void;
@@ -35,6 +37,7 @@ const STORAGE_KEY = "nilsbyik-cart";
 export function CartProvider(props: { children: JSX.Element }) {
   const [items, setItems] = createSignal<CartLine[]>([]);
   const [ready, setReady] = createSignal(false);
+  const [addedTick, setAddedTick] = createSignal(0);
 
   onMount(() => {
     try {
@@ -65,18 +68,21 @@ export function CartProvider(props: { children: JSX.Element }) {
     } else {
       setItems([...items(), { ...product, size, quantity: 1 }]);
     }
+    setAddedTick((tick) => tick + 1);
   };
 
   const setQuantity = (id: string, size: string | undefined, quantity: number) => {
     if (quantity < 1) return;
+    const previous = items().find((item) => item.id === id && item.size === size)?.quantity ?? 0;
     setItems(items().map((item) => item.id === id && item.size === size ? { ...item, quantity } : item));
+    if (quantity > previous) setAddedTick((tick) => tick + 1);
   };
 
   const removeItem = (id: string, size?: string) =>
     setItems(items().filter((item) => !(item.id === id && item.size === size)));
 
   return (
-    <CartContext.Provider value={{ items, count, total, addItem, setQuantity, removeItem, clear: () => setItems([]) }}>
+    <CartContext.Provider value={{ items, count, addedTick, total, addItem, setQuantity, removeItem, clear: () => setItems([]) }}>
       {props.children}
     </CartContext.Provider>
   );

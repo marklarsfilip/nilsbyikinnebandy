@@ -35,6 +35,7 @@ export const getGames = query(async (): Promise<GamesResult> => {
 export type Standing = {
   position: number;
   name: string;
+  logo?: string;
   played: number;
   wins?: number;
   draws?: number;

@@ -1,6 +1,5 @@
 import { Title, Meta } from "@solidjs/meta";
 import { For, Show } from "solid-js";
-import { SiteLayout } from "../components/SiteLayout";
 import { useCart } from "../lib/cart";
 
 const price = (amount: number) => new Intl.NumberFormat("sv-SE", { style: "currency", currency: "SEK", maximumFractionDigits: 0 }).format(amount);
@@ -12,7 +11,6 @@ export default function CartPage() {
     <>
       <Title>Varukorg — Nilsby IK Innebandy</Title>
       <Meta name="description" content="Varukorg för Nilsby IK-merch." />
-      <SiteLayout>
         <main class="page-content">
           <section class="page-heading compact-heading">
             <p class="eyebrow dark-eyebrow">MERCH</p>
@@ -40,7 +38,6 @@ export default function CartPage() {
             </div>
           </Show>
         </main>
-      </SiteLayout>
     </>
   );
 }

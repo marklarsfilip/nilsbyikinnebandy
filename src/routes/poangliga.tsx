@@ -1,7 +1,7 @@
 import { Title, Meta } from "@solidjs/meta";
 import { createAsync } from "@solidjs/router";
 import { For, Show } from "solid-js";
-import { SiteLayout } from "../components/SiteLayout";
+import { PlayerAvatar } from "../components/Avatars";
 import { getNilsbyPlayerStats } from "../lib/solidsport";
 
 export default function ScorersPage() {
@@ -11,7 +11,6 @@ export default function ScorersPage() {
     <>
       <Title>Poängliga — Nilsby IK Innebandy</Title>
       <Meta name="description" content="Nilsby IK:s poängliga." />
-      <SiteLayout>
         <main class="page-content">
           <section class="page-heading">
             <p class="eyebrow dark-eyebrow">{stats()?.eventName ?? "SPELARSTATISTIK"}</p>
@@ -26,7 +25,7 @@ export default function ScorersPage() {
                   <tbody>
                     <For each={result().players}>{(player, index) => <tr>
                       <td>{index() + 1}</td>
-                      <th scope="row"><span class="player-name-cell"><img src={player.image || "/images/nilsby-ik-logo.png"} alt="" />{player.name}</span></th>
+                      <th scope="row"><span class="name-cell"><PlayerAvatar name={player.name} src={player.image} /><span class="name">{player.name}</span></span></th>
                       <td>{player.gamesPlayed}</td><td>{player.goals}</td><td>{player.assists}</td><td><strong>{player.points}</strong></td>
                     </tr>}</For>
                   </tbody>
@@ -35,7 +34,6 @@ export default function ScorersPage() {
             </Show>
           </section>
         </main>
-      </SiteLayout>
     </>
   );
 }

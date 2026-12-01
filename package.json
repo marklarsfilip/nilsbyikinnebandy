@@ -6,7 +6,8 @@
     "dev": "vinxi dev",
     "build": "vinxi build",
     "start": "vinxi start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "team-logos": "node scripts/fetch-team-logos.mjs"
   },
   "dependencies": {
     "@solidjs/meta": "^0.29.4",
@@ -16,6 +17,7 @@
   },
   "devDependencies": {
     "@types/node": "^22.15.0",
+    "sharp": "^0.34.5",
     "typescript": "^5.8.3",
     "vinxi": "^0.5.7"
   }

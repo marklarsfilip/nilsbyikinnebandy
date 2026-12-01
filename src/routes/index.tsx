@@ -1,7 +1,7 @@
 import { Title, Meta } from "@solidjs/meta";
 import { createAsync } from "@solidjs/router";
 import { For, Show } from "solid-js";
-import { SiteLayout } from "../components/SiteLayout";
+import { PlayerAvatar, TeamLogo } from "../components/Avatars";
 import { formatGameDate, getGames, getNilsbyPlayerStats, getStandings, sortGames } from "../lib/solidsport";
 
 export default function Home() {
@@ -23,7 +23,6 @@ export default function Home() {
       <Meta name="description" content="Följ Nilsby IK Innebandy i Kil. Se nästa match och aktuell serietabell." />
       <Meta property="og:title" content="Nilsby IK Innebandy" />
       <Meta property="og:description" content="Nästa match och aktuell serietabell för Nilsby IK Innebandy." />
-      <SiteLayout>
         <main id="top">
           <section class="hero" id="match">
             <div class="hero-copy">
@@ -62,7 +61,7 @@ export default function Home() {
                 <div class="card-head"><h3>Tabellen</h3></div>
                 <Show when={standings()} fallback={<p class="data-note">Tabellen kunde inte hämtas just nu.</p>}>
                   <div class="table-head" aria-hidden="true"><span>#</span><span>LAG</span><span>M</span><span>P</span></div>
-                  <For each={standings() ?? []}>{(row) => <div class={`table-row ${row.subdomain === "nilsbyik" ? "our-team" : ""}`}><span>{row.position}</span><strong>{row.name}</strong><span>{row.played}</span><b>{row.points}</b></div>}</For>
+                  <For each={standings() ?? []}>{(row) => <div class={`table-row ${row.subdomain === "nilsbyik" ? "our-team" : ""}`}><span>{row.position}</span><strong class="name-cell"><TeamLogo src={row.logo} /><span class="name">{row.name}</span></strong><span>{row.played}</span><b>{row.points}</b></div>}</For>
                 </Show>
                 <div class="card-foot"><a class="text-link" href="/tabell">Hela tabellen →</a></div>
               </article>
@@ -74,7 +73,7 @@ export default function Home() {
                     <For each={stats().players.slice(0, 5)}>{(player, index) =>
                       <div class="scorer-row">
                         <span class="scorer-rank">{index() + 1}</span>
-                        <strong>{player.name}</strong>
+                        <strong class="name-cell"><PlayerAvatar name={player.name} src={player.image} /><span class="name">{player.name}</span></strong>
                         <span class="scorer-stat">{player.goals}</span>
                         <span class="scorer-stat">{player.assists}</span>
                         <b class="scorer-points">{player.points}</b>
@@ -93,7 +92,6 @@ export default function Home() {
           </section>
         </main>
 
-      </SiteLayout>
     </>
   );
 }
