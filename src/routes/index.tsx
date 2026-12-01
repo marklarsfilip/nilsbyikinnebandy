@@ -31,7 +31,7 @@ export default function Home() {
                 <p class="eyebrow">Spelprogram</p>
                 <h1 class="hero-match-title">{gamesResult()?.unavailable ? <><span>Matchdata</span><em>inte tillgänglig</em></> : <><span>Ingen kommande</span><em>match just nu</em></>}</h1>
                 <p class="hero-sub">{gamesResult()?.unavailable ? "Matchinformation kunde inte hämtas just nu." : "Det finns ingen kommande match i spelschemat just nu."}</p>
-                <div class="hero-actions"><a class="button button-red" href="/matcher">Se alla matcher <span>→</span></a></div>
+                <div class="hero-actions"><a class="button button-blue" href="/matcher">Se alla matcher <span>→</span></a></div>
               </>}>
                 {(game) => {
                   const live = () => game().is_live || game().is_live_and_started;
@@ -40,7 +40,7 @@ export default function Home() {
                     <h1 class="hero-match-title"><span>{game().home_team?.name ?? "Nilsby IK"}</span><em>{live() && game().home_score != null && game().away_score != null ? `${game().home_score} – ${game().away_score}` : "vs"}</em><span>{game().away_team?.name ?? ""}</span></h1>
                     <p class="hero-sub"><strong>{formatGameDate(game().start_at)}</strong>{game().location?.name?.trim() || "Plats saknas i spelschemat"}</p>
                     <div class="hero-actions">
-                      <a class="button button-red" href="/matcher">Alla matcher <span>→</span></a>
+                      <a class="button button-blue" href="/matcher">Alla matcher <span>→</span></a>
                       <a class="button button-ghost" href="#sasongen">Serietabellen <span>↓</span></a>
                     </div>
                   </>;
@@ -89,7 +89,7 @@ export default function Home() {
 
           <section class="club-band" id="klubb">
             <div class="club-copy"><p class="eyebrow">Föreningens värdeord</p><h2>Stolthet<br /><em>och passion.</em></h2><p>Innebandy med hemmaplan i ECG Arena, Kil. Kom och heja!</p></div>
-            <a class="button button-red" href="https://www.instagram.com/nilsbyyik/" target="_blank" rel="noopener noreferrer">Följ oss på Instagram <span>↗</span></a>
+            <a class="button button-blue" href="https://www.instagram.com/nilsbyyik/" target="_blank" rel="noopener noreferrer">Följ oss på Instagram <span>↗</span></a>
           </section>
         </main>
 
