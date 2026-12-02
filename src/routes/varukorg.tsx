@@ -20,7 +20,7 @@ export default function CartPage() {
             <div class="cart-layout">
               <section class="cart-lines" aria-label="Varor i varukorgen">
                 <For each={cart.items()}>{(item) => <article class="cart-line">
-                  <img src="/images/nilsby-ik-logo.png" alt="" />
+                  <img src={item.images?.[0] ?? "/images/nilsby-ik-logo.png"} alt={item.images?.length ? item.name : ""} />
                   <div class="cart-line-info"><h2>{item.name}</h2><p>{item.size ? `Storlek ${item.size}` : "En storlek"}</p><strong>{price(item.price)}</strong></div>
                   <div class="quantity-control" aria-label={`Antal ${item.name}`}>
                     <button aria-label="Minska antal" onClick={() => cart.setQuantity(item.id, item.size, item.quantity - 1)} disabled={item.quantity <= 1}>−</button>

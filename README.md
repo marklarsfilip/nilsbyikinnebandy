@@ -37,6 +37,8 @@ Adminsidan ligger på `/admin` och använder e-post/lösenord via Supabase Auth.
 
 Checkout skapar en väntande beställning och visar Swish-numret 123 516 13 77 samt orderreferens. Admin måste kontrollera betalningen i föreningens Swish-konto och bekräfta den manuellt på `/admin`. Om betalningen avvisas frigörs den reserverade lagermängden. Automatisk betalningsbekräftelse kräver Swish Handel och bankens API-/certifikatuppgifter samt webhook-konfiguration; numret ensamt räcker inte. Lägg aldrig någon Supabase `service_role`- eller secret-nyckel i webbläsaren, `.env.example` eller Git.
 
+Produktbilder laddas upp i den publika Supabase Storage-bucketen `merch-products` och visas i produktgalleriet på `/merch`. JPEG, PNG, WebP och AVIF stöds, upp till 8 MB per bild. Bara inloggade admins kan ladda upp eller radera bilder.
+
 ## Nästa steg
 
 1. Lägg in klubbens produkter, priser och lagersaldon via `/admin`.

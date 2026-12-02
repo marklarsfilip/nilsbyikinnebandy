@@ -29,6 +29,8 @@ export default function AdminPage() {
   const [stock, setStock] = createSignal("");
   const [sizes, setSizes] = createSignal("");
   const [active, setActive] = createSignal(true);
+  const [newImages, setNewImages] = createSignal<File[]>([]);
+  const [imagePaths, setImagePaths] = createSignal<string[]>([]);
 
   const checkAdmin = async (currentSession: Session | null) => {
     setSession(currentSession);
@@ -54,7 +56,7 @@ export default function AdminPage() {
     setDataError("");
     const { data, error } = await supabase
       .from("products")
-      .select("id,name,description,price_sek,stock,sizes,active,sort_order,created_at,updated_at")
+      .select("id,name,description,price_sek,stock,sizes,image_paths,active,sort_order,created_at,updated_at")
       .order("sort_order", { ascending: true })
       .returns<MerchProductRow[]>();
     if (error) setDataError("Produkterna kunde inte hämtas.");
@@ -111,6 +113,8 @@ export default function AdminPage() {
     setStock("");
     setSizes("");
     setActive(true);
+    setNewImages([]);
+    setImagePaths([]);
   };
 
   const editProduct = (product: MerchProductRow) => {
@@ -121,6 +125,8 @@ export default function AdminPage() {
     setStock(String(product.stock));
     setSizes(product.sizes.join(", "));
     setActive(product.active);
+    setImagePaths(product.image_paths ?? []);
+    setNewImages([]);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -148,11 +154,35 @@ export default function AdminPage() {
     setNotice("");
     const current = editing();
     const result = current
-      ? await supabase.from("products").update(values).eq("id", current.id)
-      : await supabase.from("products").insert(values);
-    if (result.error) setNotice("Produkten kunde inte sparas. Kontrollera fälten och försök igen.");
+      ? await supabase.from("products").update(values).eq("id", current.id).select("id").single()
+      : await supabase.from("products").insert(values).select("id").single();
+    if (result.error || !result.data) setNotice("Produkten kunde inte sparas. Kontrollera fälten och försök igen.");
     else {
-      setNotice(current ? "Produkten har uppdaterats." : "Produkten har lagts till.");
+      const productId = result.data.id as string;
+      let paths = [...imagePaths()];
+      let imageWarning = "";
+      const files = newImages();
+      if (files.length) {
+        setNotice("Laddar upp produktbilder…");
+        const uploaded = await Promise.all(files.map(async (file) => {
+          const extension = file.name.split(".").pop()?.toLowerCase() || "jpg";
+          const path = `${productId}/${crypto.randomUUID()}.${extension}`;
+          const { error } = await supabase!.storage.from("merch-products").upload(path, file, { cacheControl: "3600", contentType: file.type, upsert: false });
+          return error ? null : path;
+        }));
+        const successful = uploaded.filter((path): path is string => path !== null);
+        paths = [...paths, ...successful];
+        if (successful.length !== files.length) {
+          imageWarning = " Några bilder kunde inte laddas upp. Kontrollera filtyp och maxstorlek 8 MB.";
+        }
+      }
+      const { error: pathsError } = await supabase.from("products").update({ image_paths: paths, updated_at: new Date().toISOString() }).eq("id", productId);
+      if (pathsError) imageWarning = " Bilderna kunde inte kopplas till produkten.";
+      if (current && !pathsError) {
+        const removed = current.image_paths.filter((path) => !paths.includes(path));
+        if (removed.length) await supabase.storage.from("merch-products").remove(removed);
+      }
+      setNotice((current ? "Produkten har uppdaterats." : "Produkten har lagts till.") + imageWarning);
       resetProductForm();
       await loadProducts();
     }
@@ -171,6 +201,7 @@ export default function AdminPage() {
     const { error } = await supabase.from("products").delete().eq("id", product.id);
     if (error) setNotice("Produkten kunde inte tas bort.");
     else {
+      if (product.image_paths?.length) await supabase.storage.from("merch-products").remove(product.image_paths);
       setNotice(`${product.name} har tagits bort.`);
       if (editing()?.id === product.id) resetProductForm();
       await loadProducts();
@@ -261,6 +292,10 @@ export default function AdminPage() {
                       <label>Lager (antal)<input type="number" min="0" step="1" value={stock()} onInput={(event) => setStock(event.currentTarget.value)} required /></label>
                     </div>
                     <label>Storlekar <small>Skriv separerade med kommatecken. Lämna tomt för en storlek.</small><input placeholder="S, M, L, XL" value={sizes()} onInput={(event) => setSizes(event.currentTarget.value)} /></label>
+                    <fieldset class="admin-image-fieldset"><legend>Produktbilder</legend><p>JPG, PNG, WebP eller AVIF. Max 8 MB per bild.</p>
+                      <Show when={imagePaths().length > 0}><div class="admin-image-list"><For each={imagePaths()}>{(path) => { const url = supabase!.storage.from("merch-products").getPublicUrl(path).data.publicUrl; return <div class="admin-image-preview"><img src={url} alt="Produktbild" /><button type="button" aria-label="Ta bort bild" onClick={() => setImagePaths(imagePaths().filter((item) => item !== path))}>×</button></div>; }}</For></div></Show>
+                      <Show when={newImages().length > 0}><ul class="admin-pending-images"><For each={newImages()}>{(file, index) => <li>{file.name} <button type="button" onClick={() => setNewImages(newImages().filter((_, itemIndex) => itemIndex !== index()))}>Ta bort</button></li>}</For></ul></Show>
+                      <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple onChange={(event) => { const files = Array.from(event.currentTarget.files ?? []); const valid = files.filter((file) => file.size <= 8 * 1024 * 1024 && ["image/jpeg", "image/png", "image/webp", "image/avif"].includes(file.type)); setNewImages([...newImages(), ...valid]); event.currentTarget.value = ""; if (valid.length !== files.length) setNotice("Vissa bilder hoppades över. Använd JPG, PNG, WebP eller AVIF under 8 MB."); }} /></fieldset>
                     <label class="admin-checkbox"><input type="checkbox" checked={active()} onChange={(event) => setActive(event.currentTarget.checked)} /> Synlig i merchbutiken</label>
                     <div class="admin-form-actions">
                       <button class="button button-blue" type="submit" disabled={busy()}>{busy() ? "SPARAR…" : editing() ? "SPARA ÄNDRINGAR" : "SKAPA PRODUKT"}</button>
@@ -274,7 +309,7 @@ export default function AdminPage() {
                       <Show when={products().length > 0} fallback={<p class="admin-empty">Inga produkter ännu. Lägg till den första i formuläret.</p>}>
                         <div class="admin-product-list">
                           <For each={products()}>{(product) => <article class="admin-product-row">
-                            <div class="admin-product-main"><span classList={{ "admin-dot": true, "is-inactive": !product.active }} aria-hidden="true" /><div><h3>{product.name}</h3><p>{money(product.price_sek)} · Lager: <strong>{product.stock}</strong>{product.sizes.length ? ` · ${product.sizes.join(", ")}` : " · En storlek"}</p></div></div>
+                            <div class="admin-product-main"><span classList={{ "admin-dot": true, "is-inactive": !product.active }} aria-hidden="true" /><div><h3>{product.name}</h3><p>{money(product.price_sek)} · Lager: <strong>{product.stock}</strong>{product.sizes.length ? ` · ${product.sizes.join(", ")}` : " · En storlek"} · {product.image_paths?.length ?? 0} bilder</p></div></div>
                             <span class={`admin-badge ${product.active ? "is-active" : "is-inactive"}`}>{product.active ? "Synlig" : "Dold"}</span>
                             <div class="admin-row-actions"><button onClick={() => editProduct(product)}>Redigera</button><button onClick={() => void toggleProduct(product)}>{product.active ? "Dölj" : "Visa"}</button><button class="is-danger" onClick={() => void deleteProduct(product)}>Ta bort</button></div>
                           </article>}</For>

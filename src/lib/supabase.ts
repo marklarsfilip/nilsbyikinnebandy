@@ -24,6 +24,7 @@ export type MerchProductRow = {
   price_sek: number;
   stock: number;
   sizes: string[];
+  image_paths: string[];
   active: boolean;
   sort_order: number;
   created_at: string;

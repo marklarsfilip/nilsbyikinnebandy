@@ -9,14 +9,18 @@ function ProductCard(props: { product: Product; index: number }) {
   const cart = useCart();
   const [size, setSize] = createSignal(props.product.sizes?.[1] ?? props.product.sizes?.[0]);
   const [added, setAdded] = createSignal(false);
+  const [imageIndex, setImageIndex] = createSignal(0);
+  const images = () => props.product.images ?? [];
   const inCart = () => cart.items().find((item) => item.id === props.product.id && item.size === size())?.quantity ?? 0;
   const unavailable = () => props.product.stock !== undefined && inCart() >= props.product.stock;
 
   return (
     <article class="product-card">
-      <div class={`product-art product-art-${props.index % 2}`} aria-hidden="true">
-        <img src="/images/nilsby-ik-logo.png" alt="" />
-        <span>NILSBY IK</span>
+      <div class={`product-art product-art-${props.index % 2}`}>
+        <Show when={images().length > 0} fallback={<><img src="/images/nilsby-ik-logo.png" alt="" /><span>NILSBY IK</span></>}>
+          <img class="product-gallery-image" src={images()[imageIndex()]} alt={`${props.product.name}, bild ${imageIndex() + 1} av ${images().length}`} />
+          <Show when={images().length > 1}><div class="product-gallery-controls"><button type="button" aria-label="Föregående produktbild" onClick={() => setImageIndex((imageIndex() - 1 + images().length) % images().length)}>‹</button><span>{imageIndex() + 1} / {images().length}</span><button type="button" aria-label="Nästa produktbild" onClick={() => setImageIndex((imageIndex() + 1) % images().length)}>›</button></div></Show>
+        </Show>
       </div>
       <div class="product-copy">
         <div class="product-title-row"><h2>{props.product.name}</h2><strong>{price(props.product.price)}</strong></div>
@@ -45,10 +49,10 @@ export default function MerchPage() {
 
     const { data, error } = await supabase
       .from("products")
-      .select("id,name,description,price_sek,stock,sizes")
+      .select("id,name,description,price_sek,stock,sizes,image_paths")
       .eq("active", true)
       .order("sort_order", { ascending: true })
-      .returns<Pick<MerchProductRow, "id" | "name" | "description" | "price_sek" | "stock" | "sizes">[]>();
+      .returns<Pick<MerchProductRow, "id" | "name" | "description" | "price_sek" | "stock" | "sizes" | "image_paths">[]>();
 
     if (error) setLoadError("Produkterna kunde inte hämtas just nu.");
     else setProducts((data ?? []).map((product) => ({
@@ -58,6 +62,7 @@ export default function MerchPage() {
       description: product.description,
       sizes: product.sizes,
       stock: product.stock,
+      images: (product.image_paths ?? []).map((path) => supabase!.storage.from("merch-products").getPublicUrl(path).data.publicUrl),
     })));
     setLoading(false);
   });

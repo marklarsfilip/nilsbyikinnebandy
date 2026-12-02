@@ -16,6 +16,7 @@ export type Product = {
   description: string;
   sizes?: string[];
   stock?: number;
+  images?: string[];
 };
 
 export type CartLine = Product & { quantity: number; size?: string };
