@@ -1,0 +1,50 @@
+import { createClient } from "@supabase/supabase-js";
+
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
+const supabaseKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined;
+
+export const supabase = supabaseUrl && supabaseKey
+  ? createClient(supabaseUrl, supabaseKey, {
+      auth: {
+        autoRefreshToken: true,
+        detectSessionInUrl: true,
+        persistSession: true,
+      },
+    })
+  : null;
+
+export type MerchProductRow = {
+  id: string;
+  name: string;
+  description: string;
+  price_sek: number;
+  stock: number;
+  sizes: string[];
+  active: boolean;
+  sort_order: number;
+  created_at: string;
+  updated_at: string;
+};
+
+export type MerchOrderLine = {
+  id: string;
+  name: string;
+  price: number;
+  quantity: number;
+  size: string | null;
+};
+
+export type MerchOrderRow = {
+  id: string;
+  customer_name: string;
+  customer_email: string;
+  customer_phone: string;
+  items: MerchOrderLine[];
+  total_sek: number;
+  payment_status: "pending" | "approved" | "rejected";
+  payment_approved_by: string | null;
+  payment_confirmation_source: "manual" | "swish_api" | null;
+  payment_approved_at: string | null;
+  order_status: "new" | "processing" | "fulfilled" | "cancelled";
+  created_at: string;
+};

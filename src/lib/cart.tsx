@@ -15,6 +15,7 @@ export type Product = {
   price: number;
   description: string;
   sizes?: string[];
+  stock?: number;
 };
 
 export type CartLine = Product & { quantity: number; size?: string };
@@ -33,6 +34,15 @@ type CartValue = {
 
 const CartContext = createContext<CartValue>();
 const STORAGE_KEY = "nilsbyik-cart";
+const productIdPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+function isCartLine(value: unknown): value is CartLine {
+  if (!value || typeof value !== "object") return false;
+  const item = value as Partial<CartLine>;
+  return typeof item.id === "string" && productIdPattern.test(item.id)
+    && typeof item.name === "string" && typeof item.price === "number"
+    && typeof item.quantity === "number" && Number.isInteger(item.quantity) && item.quantity > 0;
+}
 
 export function CartProvider(props: { children: JSX.Element }) {
   const [items, setItems] = createSignal<CartLine[]>([]);
@@ -44,7 +54,7 @@ export function CartProvider(props: { children: JSX.Element }) {
       const stored = localStorage.getItem(STORAGE_KEY);
       if (stored) {
         const parsed: unknown = JSON.parse(stored);
-        if (Array.isArray(parsed)) setItems(parsed as CartLine[]);
+        if (Array.isArray(parsed)) setItems(parsed.filter(isCartLine));
       }
     } catch {
       localStorage.removeItem(STORAGE_KEY);
@@ -61,6 +71,7 @@ export function CartProvider(props: { children: JSX.Element }) {
 
   const addItem = (product: Product, size?: string) => {
     const existing = items().find((item) => item.id === product.id && item.size === size);
+    if (product.stock !== undefined && (existing?.quantity ?? 0) >= product.stock) return;
     if (existing) {
       setItems(items().map((item) =>
         item.id === product.id && item.size === size ? { ...item, quantity: item.quantity + 1 } : item,
@@ -73,7 +84,9 @@ export function CartProvider(props: { children: JSX.Element }) {
 
   const setQuantity = (id: string, size: string | undefined, quantity: number) => {
     if (quantity < 1) return;
-    const previous = items().find((item) => item.id === id && item.size === size)?.quantity ?? 0;
+    const line = items().find((item) => item.id === id && item.size === size);
+    if (line?.stock !== undefined && quantity > line.stock) return;
+    const previous = line?.quantity ?? 0;
     setItems(items().map((item) => item.id === id && item.size === size ? { ...item, quantity } : item));
     if (quantity > previous) setAddedTick((tick) => tick + 1);
   };

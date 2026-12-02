@@ -17,13 +17,31 @@ Förhandsgranska produktionsbygget lokalt med `npx wrangler dev` efter `npm run 
 
 ## Innehåll
 
-Startsidan hämtar aktuell eller kommande match, serietabellen och Nilsby IK:s topp tre i poängligan från SolidSport. Sidorna `/matcher`, `/tabell` och `/poangliga` visar hela matchflödet, tabellen respektive Nilsby-spelarnas poängstatistik. Merch, varukorg och checkout på `/merch`, `/varukorg` och `/checkout` använder tydligt märkta exempelprodukter och ett simulerat Swish-flöde utan betalning.
+Startsidan hämtar aktuell eller kommande match, serietabellen och Nilsby IK:s topp tre i poängligan från SolidSport. Sidorna `/matcher`, `/tabell` och `/poangliga` visar hela matchflödet, tabellen respektive Nilsby-spelarnas poängstatistik. Merchbutik, varukorg och checkout ligger på `/merch`, `/varukorg` och `/checkout`; administrationen finns på `/admin`.
+
+## Merchbutik och administration
+
+Produkterna, lagret och beställningarna använder Supabase-projektet `etnyjigkzaioyuctvwsu`. Schemat ligger i `supabase/migrations/`; Edge Function `create-merch-order` kontrollerar produktpris och lager på serversidan och reserverar lagret när en beställning skapas. Tabellen `products` har RLS så besökare bara ser aktiva produkter. Beställningar och produktändringar kräver en adminroll.
+
+Adminsidan ligger på `/admin` och använder e-post/lösenord via Supabase Auth. För att ge en person behörighet:
+
+1. Skapa användaren i Supabase Dashboard → Authentication → Users.
+2. Lägg till rollen i SQL Editor genom att ersätta e-postadressen här:
+
+   ```sql
+   insert into public.user_roles (user_id, role)
+   select id, 'admin' from auth.users where email = 'ADMINENS-EMAIL';
+   ```
+
+3. Ange `VITE_SUPABASE_URL` och `VITE_SUPABASE_PUBLISHABLE_KEY` som build-variabler i Cloudflare Workers. Lokalt ligger dessa i ignorerade `.env`.
+
+Checkout skapar en väntande beställning och visar Swish-numret 123 516 13 77 samt orderreferens. Admin måste kontrollera betalningen i föreningens Swish-konto och bekräfta den manuellt på `/admin`. Om betalningen avvisas frigörs den reserverade lagermängden. Automatisk betalningsbekräftelse kräver Swish Handel och bankens API-/certifikatuppgifter samt webhook-konfiguration; numret ensamt räcker inte. Lägg aldrig någon Supabase `service_role`- eller secret-nyckel i webbläsaren, `.env.example` eller Git.
 
 ## Nästa steg
 
-1. Byt exempelprodukter och priser mot klubbens fastställda sortiment.
-2. Koppla en riktig Swish-betalningslösning när betalningsuppgifter och beställningsflöde är bestämda.
-3. Skapa ett tomt GitHub-repo, lägg till dess URL som `origin` och pusha `main`.
+1. Lägg in klubbens produkter, priser och lagersaldon via `/admin`.
+2. Koppla automatisk Swish-bekräftelse när föreningens Swish Handel-uppgifter och bankens API-/certifikatuppgifter finns.
+3. Pusha ändringar till det konfigurerade GitHub-repot när de är redo.
 4. Anslut GitHub-repot till Cloudflare Workers och koppla `nilsbyikinnebandy.se` när domänen är redo.
 
 ## Git

@@ -16,7 +16,7 @@ export default function CartPage() {
             <p class="eyebrow dark-eyebrow">MERCH</p>
             <h1>VARU-<br /><em>KORG.</em></h1>
           </section>
-          <Show when={cart.items().length > 0} fallback={<div class="empty-state-card"><h2>Varukorgen är tom.</h2><p>Se exempelprodukterna i merchbutiken.</p><a class="button button-blue" href="/merch">TILL MERCH <span>↗</span></a></div>}>
+          <Show when={cart.items().length > 0} fallback={<div class="empty-state-card"><h2>Varukorgen är tom.</h2><p>Se aktuella produkter i merchbutiken.</p><a class="button button-blue" href="/merch">TILL MERCH <span>↗</span></a></div>}>
             <div class="cart-layout">
               <section class="cart-lines" aria-label="Varor i varukorgen">
                 <For each={cart.items()}>{(item) => <article class="cart-line">
@@ -25,14 +25,14 @@ export default function CartPage() {
                   <div class="quantity-control" aria-label={`Antal ${item.name}`}>
                     <button aria-label="Minska antal" onClick={() => cart.setQuantity(item.id, item.size, item.quantity - 1)} disabled={item.quantity <= 1}>−</button>
                     <span>{item.quantity}</span>
-                    <button aria-label="Öka antal" onClick={() => cart.setQuantity(item.id, item.size, item.quantity + 1)}>＋</button>
+                    <button aria-label="Öka antal" onClick={() => cart.setQuantity(item.id, item.size, item.quantity + 1)} disabled={item.stock !== undefined && item.quantity >= item.stock}>＋</button>
                   </div>
                   <button class="remove-line" onClick={() => cart.removeItem(item.id, item.size)}>Ta bort</button>
                 </article>}</For>
               </section>
               <aside class="cart-summary">
                 <p>SUMMA <strong>{price(cart.total())}</strong></p>
-                <p class="summary-note">Frakt ingår inte i demopriserna.</p>
+                <p class="summary-note">Frakt tillkommer vid behov.</p>
                 <a class="button button-blue" href="/checkout">TILL CHECKOUT <span>→</span></a>
               </aside>
             </div>
