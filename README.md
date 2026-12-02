@@ -33,7 +33,7 @@ Adminsidan ligger på `/admin` och använder e-post/lösenord via Supabase Auth.
    select id, 'admin' from auth.users where email = 'ADMINENS-EMAIL';
    ```
 
-3. Ange `VITE_SUPABASE_URL` och `VITE_SUPABASE_PUBLISHABLE_KEY` som build-variabler i Cloudflare Workers. Lokalt ligger dessa i ignorerade `.env`.
+3. Supabase URL och publishable key finns som publika värden i Wrangler-konfigurationen och som standardvärden i klienten. Vid behov kan de ersättas med `VITE_SUPABASE_URL` och `VITE_SUPABASE_PUBLISHABLE_KEY` som Workers Builds-variabler; lokalt ligger overrides i ignorerade `.env`. Wrangler-konfigurationen är repots källa för runtime-variablerna och återställer dem vid deploy.
 
 Checkout skapar en väntande beställning och visar Swish-numret 123 516 13 77 samt orderreferens. Admin måste kontrollera betalningen i föreningens Swish-konto och bekräfta den manuellt på `/admin`. Om betalningen avvisas frigörs den reserverade lagermängden. Automatisk betalningsbekräftelse kräver Swish Handel och bankens API-/certifikatuppgifter samt webhook-konfiguration; numret ensamt räcker inte. Lägg aldrig någon Supabase `service_role`- eller secret-nyckel i webbläsaren, `.env.example` eller Git.
 

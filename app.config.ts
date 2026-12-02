@@ -10,6 +10,12 @@ export default defineConfig({
       wrangler: {
         // Custom domains are managed in the Cloudflare dashboard.
         name: "nilsbyikinnebandy",
+        // These are public Supabase client settings; Wrangler keeps them in
+        // sync on deploy. They are also used as client defaults at build time.
+        vars: {
+          VITE_SUPABASE_URL: "https://etnyjigkzaioyuctvwsu.supabase.co",
+          VITE_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_llR368JGNKrNKw38Q0xr8A_AEARVErs",
+        },
       },
     },
     rollupConfig: {

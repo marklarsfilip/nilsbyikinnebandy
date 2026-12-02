@@ -1,7 +1,11 @@
 import { createClient } from "@supabase/supabase-js";
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-const supabaseKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined;
+// These public client settings can be overridden at build time, but the site
+// remains connected when Cloudflare's runtime variables are not build inputs.
+const supabaseUrl = (import.meta.env.VITE_SUPABASE_URL as string | undefined)
+  || "https://etnyjigkzaioyuctvwsu.supabase.co";
+const supabaseKey = (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined)
+  || "sb_publishable_llR368JGNKrNKw38Q0xr8A_AEARVErs";
 
 export const supabase = supabaseUrl && supabaseKey
   ? createClient(supabaseUrl, supabaseKey, {
