@@ -16,10 +16,15 @@ export type Product = {
   description: string;
   sizes?: string[];
   stock?: number;
+  stockBySize?: Record<string, number>;
   images?: string[];
 };
 
 export type CartLine = Product & { quantity: number; size?: string };
+
+const stockFor = (product: Product, size?: string) => product.stockBySize
+  ? product.stockBySize[size ?? ""] ?? 0
+  : product.stock;
 
 type CartValue = {
   items: Accessor<CartLine[]>;
@@ -72,7 +77,8 @@ export function CartProvider(props: { children: JSX.Element }) {
 
   const addItem = (product: Product, size?: string) => {
     const existing = items().find((item) => item.id === product.id && item.size === size);
-    if (product.stock !== undefined && (existing?.quantity ?? 0) >= product.stock) return;
+    const available = stockFor(product, size);
+    if (available !== undefined && (existing?.quantity ?? 0) >= available) return;
     if (existing) {
       setItems(items().map((item) =>
         item.id === product.id && item.size === size ? { ...item, quantity: item.quantity + 1 } : item,
@@ -86,7 +92,8 @@ export function CartProvider(props: { children: JSX.Element }) {
   const setQuantity = (id: string, size: string | undefined, quantity: number) => {
     if (quantity < 1) return;
     const line = items().find((item) => item.id === id && item.size === size);
-    if (line?.stock !== undefined && quantity > line.stock) return;
+    const available = line ? stockFor(line, size) : undefined;
+    if (available !== undefined && quantity > available) return;
     const previous = line?.quantity ?? 0;
     setItems(items().map((item) => item.id === id && item.size === size ? { ...item, quantity } : item));
     if (quantity > previous) setAddedTick((tick) => tick + 1);

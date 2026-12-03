@@ -23,6 +23,7 @@ export type MerchProductRow = {
   description: string;
   price_sek: number;
   stock: number;
+  stock_by_size: Record<string, number>;
   sizes: string[];
   image_paths: string[];
   active: boolean;

@@ -39,6 +39,8 @@ Checkout skapar en väntande beställning och visar Swish-numret 123 516 13 77 s
 
 Produktbilder laddas upp i den publika Supabase Storage-bucketen `merch-products` och visas i produktgalleriet på `/merch`. JPEG, PNG, WebP och AVIF stöds, upp till 8 MB per bild. Bara inloggade admins kan ladda upp eller radera bilder.
 
+Lagerantal hanteras per storleksvariant i admin. Vid migreringen fördelas befintligt produktlager jämnt mellan produktens storlekar, med eventuellt restantal på storlekarna i alfabetisk ordning, så att total lagermängd bevaras.
+
 ## Nästa steg
 
 1. Lägg in klubbens produkter, priser och lagersaldon via `/admin`.

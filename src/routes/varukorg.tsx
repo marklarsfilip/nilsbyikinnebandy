@@ -25,7 +25,7 @@ export default function CartPage() {
                   <div class="quantity-control" aria-label={`Antal ${item.name}`}>
                     <button aria-label="Minska antal" onClick={() => cart.setQuantity(item.id, item.size, item.quantity - 1)} disabled={item.quantity <= 1}>−</button>
                     <span>{item.quantity}</span>
-                    <button aria-label="Öka antal" onClick={() => cart.setQuantity(item.id, item.size, item.quantity + 1)} disabled={item.stock !== undefined && item.quantity >= item.stock}>＋</button>
+                    <button aria-label="Öka antal" onClick={() => cart.setQuantity(item.id, item.size, item.quantity + 1)} disabled={item.quantity >= (item.stockBySize ? item.stockBySize[item.size ?? ""] ?? 0 : item.stock ?? Number.POSITIVE_INFINITY)}>＋</button>
                   </div>
                   <button class="remove-line" onClick={() => cart.removeItem(item.id, item.size)}>Ta bort</button>
                 </article>}</For>

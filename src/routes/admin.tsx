@@ -8,6 +8,7 @@ type PaymentFilter = "all" | "pending" | "approved" | "rejected";
 
 const money = (amount: number) => new Intl.NumberFormat("sv-SE", { style: "currency", currency: "SEK", maximumFractionDigits: 0 }).format(amount);
 const dateTime = (value: string) => new Intl.DateTimeFormat("sv-SE", { dateStyle: "medium", timeStyle: "short" }).format(new Date(value));
+const parseSizes = (value: string) => value.split(",").map((size) => size.trim()).filter(Boolean);
 
 export default function AdminPage() {
   const [session, setSession] = createSignal<Session | null>(null);
@@ -26,7 +27,7 @@ export default function AdminPage() {
   const [name, setName] = createSignal("");
   const [description, setDescription] = createSignal("");
   const [price, setPrice] = createSignal("");
-  const [stock, setStock] = createSignal("");
+  const [variantStocks, setVariantStocks] = createSignal<Record<string, string>>({ "": "0" });
   const [sizes, setSizes] = createSignal("");
   const [active, setActive] = createSignal(true);
   const [newImages, setNewImages] = createSignal<File[]>([]);
@@ -56,7 +57,7 @@ export default function AdminPage() {
     setDataError("");
     const { data, error } = await supabase
       .from("products")
-      .select("id,name,description,price_sek,stock,sizes,image_paths,active,sort_order,created_at,updated_at")
+      .select("id,name,description,price_sek,stock,stock_by_size,sizes,image_paths,active,sort_order,created_at,updated_at")
       .order("sort_order", { ascending: true })
       .returns<MerchProductRow[]>();
     if (error) setDataError("Produkterna kunde inte hämtas.");
@@ -110,7 +111,7 @@ export default function AdminPage() {
     setName("");
     setDescription("");
     setPrice("");
-    setStock("");
+    setVariantStocks({ "": "0" });
     setSizes("");
     setActive(true);
     setNewImages([]);
@@ -122,8 +123,8 @@ export default function AdminPage() {
     setName(product.name);
     setDescription(product.description);
     setPrice(String(product.price_sek));
-    setStock(String(product.stock));
     setSizes(product.sizes.join(", "));
+    setVariantStocks(Object.fromEntries(Object.entries(product.stock_by_size ?? { "": product.stock }).map(([size, quantity]) => [size, String(quantity)])));
     setActive(product.active);
     setImagePaths(product.image_paths ?? []);
     setNewImages([]);
@@ -135,9 +136,24 @@ export default function AdminPage() {
     if (!supabase) return;
     const cleanName = name().trim();
     const numericPrice = Number(price());
-    const numericStock = Number(stock());
-    if (!cleanName || !Number.isInteger(numericPrice) || numericPrice < 0 || !Number.isInteger(numericStock) || numericStock < 0) {
-      setNotice("Ange ett produktnamn, ett heltalspris och ett heltalslager som är noll eller högre.");
+    const productSizes = parseSizes(sizes());
+    const keys = productSizes.length ? productSizes : [""];
+    const stockMap: Record<string, number> = {};
+    for (const key of keys) {
+      const rawQuantity = variantStocks()[key] ?? "0";
+      const quantity = Number(rawQuantity);
+      if (rawQuantity.trim() === "" || !Number.isInteger(quantity) || quantity < 0) {
+        setNotice("Ange ett heltalslager på noll eller högre för varje variant.");
+        return;
+      }
+      stockMap[key] = quantity;
+    }
+    if (new Set(productSizes).size !== productSizes.length) {
+      setNotice("Varje storleksvariant måste vara unik.");
+      return;
+    }
+    if (!cleanName || !Number.isInteger(numericPrice) || numericPrice < 0) {
+      setNotice("Ange ett produktnamn och ett heltalspris som är noll eller högre.");
       return;
     }
 
@@ -145,8 +161,9 @@ export default function AdminPage() {
       name: cleanName,
       description: description().trim(),
       price_sek: numericPrice,
-      stock: numericStock,
-      sizes: sizes().split(",").map((size) => size.trim()).filter(Boolean),
+      stock: Object.values(stockMap).reduce((sum, quantity) => sum + quantity, 0),
+      stock_by_size: stockMap,
+      sizes: productSizes,
       active: active(),
       updated_at: new Date().toISOString(),
     };
@@ -289,9 +306,11 @@ export default function AdminPage() {
                     <label>Beskrivning<textarea value={description()} onInput={(event) => setDescription(event.currentTarget.value)} rows="3" /></label>
                     <div class="admin-fields-row">
                       <label>Pris (kr)<input type="number" min="0" step="1" value={price()} onInput={(event) => setPrice(event.currentTarget.value)} required /></label>
-                      <label>Lager (antal)<input type="number" min="0" step="1" value={stock()} onInput={(event) => setStock(event.currentTarget.value)} required /></label>
                     </div>
                     <label>Storlekar <small>Skriv separerade med kommatecken. Lämna tomt för en storlek.</small><input placeholder="S, M, L, XL" value={sizes()} onInput={(event) => setSizes(event.currentTarget.value)} /></label>
+                    <fieldset class="admin-variant-stock"><legend>Lager per variant</legend>
+                      <For each={parseSizes(sizes()).length ? parseSizes(sizes()) : [""]}>{(variant) => <label>{variant || "En storlek"}<input type="number" min="0" step="1" value={variantStocks()[variant] ?? "0"} onInput={(event) => setVariantStocks({ ...variantStocks(), [variant]: event.currentTarget.value })} required /></label>}</For>
+                    </fieldset>
                     <fieldset class="admin-image-fieldset"><legend>Produktbilder</legend><p>JPG, PNG, WebP eller AVIF. Max 8 MB per bild.</p>
                       <Show when={imagePaths().length > 0}><div class="admin-image-list"><For each={imagePaths()}>{(path) => { const url = supabase!.storage.from("merch-products").getPublicUrl(path).data.publicUrl; return <div class="admin-image-preview"><img src={url} alt="Produktbild" /><button type="button" aria-label="Ta bort bild" onClick={() => setImagePaths(imagePaths().filter((item) => item !== path))}>×</button></div>; }}</For></div></Show>
                       <Show when={newImages().length > 0}><ul class="admin-pending-images"><For each={newImages()}>{(file, index) => <li>{file.name} <button type="button" onClick={() => setNewImages(newImages().filter((_, itemIndex) => itemIndex !== index()))}>Ta bort</button></li>}</For></ul></Show>
@@ -309,7 +328,7 @@ export default function AdminPage() {
                       <Show when={products().length > 0} fallback={<p class="admin-empty">Inga produkter ännu. Lägg till den första i formuläret.</p>}>
                         <div class="admin-product-list">
                           <For each={products()}>{(product) => <article class="admin-product-row">
-                            <div class="admin-product-main"><span classList={{ "admin-dot": true, "is-inactive": !product.active }} aria-hidden="true" /><div><h3>{product.name}</h3><p>{money(product.price_sek)} · Lager: <strong>{product.stock}</strong>{product.sizes.length ? ` · ${product.sizes.join(", ")}` : " · En storlek"} · {product.image_paths?.length ?? 0} bilder</p></div></div>
+                            <div class="admin-product-main"><span classList={{ "admin-dot": true, "is-inactive": !product.active }} aria-hidden="true" /><div><h3>{product.name}</h3><p>{money(product.price_sek)} · Lager: <strong>{product.stock}</strong> ({Object.entries(product.stock_by_size ?? {}).map(([variant, quantity]) => `${variant || "En storlek"}: ${quantity}`).join(", ")}) · {product.image_paths?.length ?? 0} bilder</p></div></div>
                             <span class={`admin-badge ${product.active ? "is-active" : "is-inactive"}`}>{product.active ? "Synlig" : "Dold"}</span>
                             <div class="admin-row-actions"><button onClick={() => editProduct(product)}>Redigera</button><button onClick={() => void toggleProduct(product)}>{product.active ? "Dölj" : "Visa"}</button><button class="is-danger" onClick={() => void deleteProduct(product)}>Ta bort</button></div>
                           </article>}</For>

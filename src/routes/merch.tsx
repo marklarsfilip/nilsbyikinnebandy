@@ -12,7 +12,10 @@ function ProductCard(props: { product: Product; index: number }) {
   const [imageIndex, setImageIndex] = createSignal(0);
   const images = () => props.product.images ?? [];
   const inCart = () => cart.items().find((item) => item.id === props.product.id && item.size === size())?.quantity ?? 0;
-  const unavailable = () => props.product.stock !== undefined && inCart() >= props.product.stock;
+  const selectedStock = () => props.product.stockBySize
+    ? props.product.stockBySize[size() ?? ""] ?? 0
+    : props.product.stock ?? 0;
+  const unavailable = () => inCart() >= selectedStock();
 
   return (
     <article class="product-card">
@@ -26,7 +29,7 @@ function ProductCard(props: { product: Product; index: number }) {
         <div class="product-title-row"><h2>{props.product.name}</h2><strong>{price(props.product.price)}</strong></div>
         <p>{props.product.description || "Officiell Nilsby IK-merch."}</p>
         {props.product.sizes?.length ? <label class="size-select">Storlek <select value={size()} onInput={(event) => setSize(event.currentTarget.value)}>{props.product.sizes.map((option) => <option value={option}>{option}</option>)}</select></label> : null}
-        <Show when={props.product.stock !== undefined && props.product.stock <= 0}><p class="stock-note is-empty">Slut i lager</p></Show>
+        <p class={`stock-note ${selectedStock() <= 0 ? "is-empty" : ""}`}>{selectedStock() <= 0 ? "Slut i lager" : `${selectedStock()} i lager`}</p>
         <button class="button button-blue" disabled={unavailable()} onClick={() => { cart.addItem(props.product, size()); setAdded(true); }}>
           {unavailable() ? "Slut i lager" : added() ? "Tillagd i varukorgen ✓" : "Lägg i varukorgen"}<span>＋</span>
         </button>
@@ -49,10 +52,10 @@ export default function MerchPage() {
 
     const { data, error } = await supabase
       .from("products")
-      .select("id,name,description,price_sek,stock,sizes,image_paths")
+      .select("id,name,description,price_sek,stock,stock_by_size,sizes,image_paths")
       .eq("active", true)
       .order("sort_order", { ascending: true })
-      .returns<Pick<MerchProductRow, "id" | "name" | "description" | "price_sek" | "stock" | "sizes" | "image_paths">[]>();
+      .returns<Pick<MerchProductRow, "id" | "name" | "description" | "price_sek" | "stock" | "stock_by_size" | "sizes" | "image_paths">[]>();
 
     if (error) setLoadError("Produkterna kunde inte hämtas just nu.");
     else setProducts((data ?? []).map((product) => ({
@@ -62,6 +65,7 @@ export default function MerchPage() {
       description: product.description,
       sizes: product.sizes,
       stock: product.stock,
+      stockBySize: product.stock_by_size,
       images: (product.image_paths ?? []).map((path) => supabase!.storage.from("merch-products").getPublicUrl(path).data.publicUrl),
     })));
     setLoading(false);

@@ -476,6 +476,9 @@ footer {
 .admin-login input, .admin-product-form input:not([type=checkbox]), .admin-product-form textarea { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid #c9ced5; border-radius: 4px; background: var(--white); color: var(--ink); font: 500 15px "DM Sans", Arial, sans-serif; }
 .admin-product-form textarea { resize: vertical; }
 .admin-product-form label small { color: var(--muted); font-size: 12px; font-weight: 500; }
+.admin-variant-stock { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; min-width: 0; margin: 0; padding: 14px; border: 1px solid #c9ced5; border-radius: 5px; background: rgba(255,255,255,.55); }
+.admin-variant-stock legend { padding: 0 5px; font-size: 14px; font-weight: 700; }
+.admin-variant-stock label { min-width: 0; }
 .admin-image-fieldset { display: flex; flex-direction: column; gap: 10px; min-width: 0; margin: 0; padding: 14px; border: 1px solid #c9ced5; border-radius: 5px; background: rgba(255,255,255,.55); }
 .admin-image-fieldset legend { padding: 0 5px; font-size: 14px; font-weight: 700; }
 .admin-image-fieldset > p { margin: 0; color: var(--muted); font-size: 12px; }
