@@ -584,6 +584,8 @@ footer {
 .tipset-pot--hero .pot-card strong { color: #fffdf3; font-size: clamp(25px, 2.5vw, 35px); }
 .tipset-pot--hero .pot-first { border-color: rgba(241, 214, 137, .55); background: rgba(11, 42, 30, .34); }
 .tipset-pot--hero .pot-first strong { color: #f4dc91; }
+.tipset-standings-progress { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; margin: 0 var(--gutter) 24px; color: var(--muted); font-size: 14px; }
+.tipset-standings-progress strong { color: var(--ink); font-size: 18px; }
 .pot-card { display: flex; flex-direction: column; gap: 6px; padding: 22px 24px; border-radius: 8px; background: var(--soft); }
 .pot-card span { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: 1.2px; }
 .pot-card strong { font: 900 clamp(34px, 4vw, 52px)/1 var(--display); letter-spacing: -.5px; }
@@ -615,11 +617,9 @@ footer {
 
 .tipset-teaser { background: var(--soft); }
 .tipset-teaser-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px; align-items: start; }
-.tipset-teaser-pot { display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 16px; padding: 28px; border-radius: 8px; background: var(--ink); color: var(--white); }
-.tipset-teaser-pot > div:not(.tipset-teaser-actions) { display: flex; flex-direction: column; gap: 6px; }
-.tipset-teaser-pot span { color: var(--muted-dark); font-size: 12px; font-weight: 700; letter-spacing: 1.2px; }
-.tipset-teaser-pot strong { font: 900 clamp(40px, 5vw, 64px)/1 var(--display); letter-spacing: -.5px; }
-.tipset-teaser-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+.tipset-teaser-pot-wrap { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.tipset-teaser-pot-wrap > .tipset-pot--hero { width: 100%; margin: 0; }
+.tipset-teaser-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .tipset-teaser-actions .button span { color: inherit; font-size: 18px; letter-spacing: 0; }
 .tipset-teaser .table-row strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tipset-teaser .table-head > :last-child, .tipset-teaser .table-row > b { text-align: right; }
@@ -824,7 +824,7 @@ footer {
   .tipset-pot--hero .pot-first { grid-column: auto; }
   .tipset-pot--hero .pot-card { padding: 12px; }
   .tipset-teaser-grid { grid-template-columns: 1fr; }
-  .tipset-teaser-pot { padding: 22px; }
+  .tipset-teaser-pot-wrap { gap: 10px; }
   .tipset-teaser-actions .button { width: 100%; justify-content: space-between; }
   .tipset-standings-link { font-size: 20px; }
   .pot-first { grid-column: 1 / -1; }

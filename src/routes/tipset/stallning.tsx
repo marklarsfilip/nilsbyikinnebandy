@@ -1,8 +1,9 @@
 import { Title, Meta } from "@solidjs/meta";
 import { A } from "@solidjs/router";
 import { For, Show, createMemo, createSignal, onMount } from "solid-js";
+import { TipsetPot } from "../../components/TipsetPot";
 import { supabase } from "../../lib/supabase";
-import { matchDate, nilsbyGoals, rankTickets, sek, type TipsetOverview, type TipsetStandingTicket } from "../../lib/tipset";
+import { matchDate, nilsbyGoals, rankTickets, type TipsetOverview, type TipsetStandingTicket } from "../../lib/tipset";
 
 /** Fixed blurred stand-in for a value the server withholds. It never contains the real value. */
 function HiddenValue(props: { placeholder: string; label: string }) {
@@ -58,24 +59,24 @@ export default function TipsetStandingsPage() {
       <Title>Ställning 50/50-tipset — Nilsby IK Innebandy</Title>
       <Meta name="description" content="Följ ställningen i Nilsby IK:s 50/50-tips match för match." />
       <main class="page-content tipset-page">
-        <section class="page-heading compact-heading">
-          <p class="eyebrow dark-eyebrow">50/50-TIPSET</p>
-          <h1>STÄLL-<br /><em>NINGEN.</em></h1>
-          <p>Verifierade lappar, rättade match för match. Efternamn visas bara som initial.</p>
-        </section>
+        <div class="tipset-top-layout">
+          <section class="page-heading compact-heading tipset-page-heading">
+            <p class="eyebrow dark-eyebrow">50/50-TIPSET</p>
+            <h1>STÄLL-<br /><em>NINGEN.</em></h1>
+            <p>Verifierade lappar, rättade match för match. Efternamn visas bara som initial.</p>
+          </section>
+          <Show when={overview()}>
+            {(round) => <TipsetPot firstPrizeSek={round().first_prize_sek} secondPrizeSek={round().second_prize_sek} approvedTickets={round().approved_tickets} />}
+          </Show>
+        </div>
 
         <Show when={!loading()} fallback={<div class="empty-state-card"><h2>Laddar ställningen.</h2><p>Hämtar matcher och lappar.</p></div>}>
           <Show when={!loadError() && overview()} fallback={<div class="empty-state-card"><h2>Ingen ställning ännu.</h2><p>{loadError() || "Det finns ingen tipsomgång just nu."}</p></div>}>
             {(round) => <>
-              <section class="tipset-pot" aria-label="Prispott">
-                <div class="pot-card pot-first"><span>1:A PRIS</span><strong>{sek(round().first_prize_sek)}</strong></div>
-                <div class="pot-card"><span>2:A PRIS</span><strong>{sek(round().second_prize_sek)}</strong></div>
-                <div class="pot-card pot-meta"><span>NILSBYS MÅL HITTILLS</span><strong>{nilsbyTotal()}</strong></div>
-                <p class="pot-note">
-                  {round().approved_tickets} verifierade lappar. {decided().length} av {matches().length} matcher spelade.
-                  <Show when={round().is_open}>{" "}<A class="text-link" href="/tipset">Köp en lapp →</A></Show>
-                </p>
-              </section>
+              <p class="tipset-standings-progress">
+                <span><strong>{nilsbyTotal()}</strong> Nilsbymål hittills · {decided().length} av {matches().length} matcher spelade.</span>
+                <Show when={round().is_open}><A class="text-link" href="/tipset">Köp en lapp →</A></Show>
+              </p>
 
               <section class="tipset-results" aria-label="Matchresultat">
                 <ol>

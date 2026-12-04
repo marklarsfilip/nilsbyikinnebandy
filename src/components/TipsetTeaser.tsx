@@ -1,5 +1,6 @@
 import { A } from "@solidjs/router";
 import { For, Show, createSignal, onMount } from "solid-js";
+import { TipsetPot } from "./TipsetPot";
 import { supabase } from "../lib/supabase";
 import { matchDate, rankTickets, sek, type RankedTicket, type TipsetOverview, type TipsetStandingTicket } from "../lib/tipset";
 
@@ -35,9 +36,8 @@ export function TipsetTeaser() {
             </p>
           </div>
           <div class="tipset-teaser-grid">
-            <div class="tipset-teaser-pot">
-              <div><span>1:A PRIS</span><strong>{sek(round().first_prize_sek)}</strong></div>
-              <div><span>2:A PRIS</span><strong>{sek(round().second_prize_sek)}</strong></div>
+            <div class="tipset-teaser-pot-wrap">
+              <TipsetPot firstPrizeSek={round().first_prize_sek} secondPrizeSek={round().second_prize_sek} approvedTickets={round().approved_tickets} />
               <div class="tipset-teaser-actions">
                 <A class="button button-blue" href="/tipset/stallning">Se hela ställningen <span>→</span></A>
                 <Show when={round().is_open}><A class="button button-ghost" href="/tipset">Fyll i en lapp <span>→</span></A></Show>
