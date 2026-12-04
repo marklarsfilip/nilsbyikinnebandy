@@ -44,6 +44,9 @@ export default function TipsetPage() {
   const [busy, setBusy] = createSignal(false);
   const [submitError, setSubmitError] = createSignal("");
   const [submitted, setSubmitted] = createSignal<Submitted | null>(null);
+  const [paymentMarked, setPaymentMarked] = createSignal(false);
+  const [qrImage, setQrImage] = createSignal("");
+  const [qrLoading, setQrLoading] = createSignal(false);
   const [requestId, setRequestId] = createSignal("");
 
   const matchCount = () => overview()?.matches.length ?? 0;
@@ -83,6 +86,31 @@ export default function TipsetPage() {
     setRequestId("");
   };
 
+  const loadSwishQr = async (payment: Submitted) => {
+    setQrLoading(true);
+    try {
+      const response = await fetch("https://mpc.getswish.net/qrg-swish/api/v1/prefilled", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          format: "png",
+          payee: { value: Number(SWISH_NUMBER.replace(/\s/g, "")) },
+          amount: { value: payment.total },
+          message: { value: payment.code },
+          size: 400,
+        }),
+      });
+      if (!response.ok) return;
+      const image = await response.blob();
+      if (!image.type.startsWith("image/")) return;
+      setQrImage(URL.createObjectURL(image));
+    } catch {
+      // The payment instructions remain available if the QR service is unavailable.
+    } finally {
+      setQrLoading(false);
+    }
+  };
+
   const submit = async (event: SubmitEvent) => {
     event.preventDefault();
     if (!supabase || busy()) return;
@@ -110,11 +138,11 @@ export default function TipsetPage() {
         ? "Tipset har stängt för nya lappar."
         : "Lapparna kunde inte skickas. Kontrollera uppgifterna och försök igen.");
     } else {
-      setSubmitted({ code: data.purchase_code, tickets: data.tickets, total: data.total_sek });
-      setCoupons([emptyCoupon(matchCount())]);
+      const payment = { code: data.purchase_code, tickets: data.tickets, total: data.total_sek };
+      setSubmitted(payment);
+      void loadSwishQr(payment);
       setShowErrors(false);
       setRequestId("");
-      window.scrollTo({ top: 0, behavior: "smooth" });
     }
     setBusy(false);
   };
@@ -144,24 +172,10 @@ export default function TipsetPage() {
                 <div class="pot-card pot-first"><span>1:A PRIS</span><strong>{sek(round().first_prize_sek)}</strong></div>
                 <div class="pot-card"><span>2:A PRIS</span><strong>{sek(round().second_prize_sek)}</strong></div>
                 <div class="pot-card pot-meta"><span>VERIFIERADE LAPPAR</span><strong>{round().approved_tickets}</strong></div>
-                <p class="pot-note">
-                  Potten är {Math.round(round().prize_share * 100)} % av alla verifierade insatser och fördelas som {sek(round().min_first_prize_sek)} : {sek(round().min_second_prize_sek)}, men blir aldrig lägre än just {sek(round().min_first_prize_sek)} och {sek(round().min_second_prize_sek)}.
-                </p>
               </section>
 
-              <Show when={submitted()}>
-                {(done) => <section class="empty-state-card order-complete tipset-complete">
-                  <p class="eyebrow dark-eyebrow">KÖP · {done().code}</p>
-                  <h2>Swisha för att delta.</h2>
-                  <p>{done().tickets === 1 ? "Din lapp är registrerad" : `Dina ${done().tickets} lappar är registrerade`}. Swisha <strong>{sek(done().total)}</strong> till Nilsby IK och skriv koden som meddelande.</p>
-                  <div class="swish-details"><span>SWISHNUMMER</span><strong>{SWISH_NUMBER}</strong><span>BELOPP</span><strong>{sek(done().total)}</strong><span>MEDDELANDE</span><strong>{done().code}</strong></div>
-                  <p class="payment-review-note">Vi stämmer av betalningen manuellt mot Swish. När den är verifierad dyker lappen upp i ställningen med ditt förnamn och första bokstaven i efternamnet.</p>
-                  <A class="button button-blue" href="/tipset/stallning">TILL STÄLLNINGEN <span>→</span></A>
-                </section>}
-              </Show>
-
               <Show when={round().is_open} fallback={<div class="empty-state-card"><h2>Tipset har stängt.</h2><p>Inga nya lappar tas emot efter att första matchen startat. Följ hur det går i ställningen.</p><A class="button button-blue" href="/tipset/stallning">TILL STÄLLNINGEN <span>→</span></A></div>}>
-                <form class="tipset-form" onSubmit={submit} novalidate>
+                <Show when={paymentMarked()} fallback={<form class="tipset-form" onSubmit={submit} novalidate>
                   <div class="tipset-form-intro">
                     <h2>FYLL I DINA LAPPAR</h2>
                     <p>{sek(round().price_sek)} per lapp. Varje lapp har eget namn och mobilnummer, så du kan köpa åt hela familjen.</p>
@@ -212,7 +226,31 @@ export default function TipsetPage() {
                     <Show when={submitError()}><p class="admin-error" role="alert">{submitError()}</p></Show>
                     <button type="submit" class="button button-blue" disabled={busy() || !supabase}>{busy() ? "SKICKAR…" : `SKICKA OCH BETALA ${sek(total())}`}<span>→</span></button>
                   </div>
-                </form>
+                </form>}>
+                  {() => <section class="empty-state-card order-complete tipset-complete tipset-confirmation" aria-live="polite">
+                    <p class="eyebrow dark-eyebrow">BETALNING · {submitted()?.code}</p>
+                    <h2>Tack för ditt tips!</h2>
+                    <p>{submitted()?.tickets === 1 ? "Din tipslapp är inskickad" : `Dina ${submitted()?.tickets} tipslappar är inskickade`} och väntar på kontroll av Swish-betalningen.</p>
+                    <p class="payment-review-note">Vi kontrollerar din Swish-betalning och dina tipslappar manuellt. När betalningen är godkänd visas lapparna i ställningen med ditt förnamn och efternamnsinitial. Följ dem på /tipset/stallning.</p>
+                    <A class="button button-blue" href="/tipset/stallning">FÖLJ STÄLLNINGEN <span>→</span></A>
+                  </section>}
+                </Show>
+              </Show>
+
+              <Show when={submitted() && !paymentMarked()}>
+                {(payment) => <div class="tipset-modal-backdrop">
+                  <dialog class="tipset-payment-modal" ref={(element) => element.showModal()} aria-labelledby="tipset-payment-title" onCancel={(event) => event.preventDefault()}>
+                    <p class="eyebrow dark-eyebrow">50/50-TIPSET · {payment().code}</p>
+                    <h2 id="tipset-payment-title">Swisha för att slutföra</h2>
+                    <p>Öppna Swish och betala beloppet nedan till Nilsby IK. Skriv tipskoden som meddelande så hittar vi dina lappar.</p>
+                    <Show when={qrImage()} fallback={<div class="tipset-qr-placeholder" aria-live="polite">{qrLoading() ? "Skapar Swish-QR…" : "QR-kod kunde inte hämtas. Använd uppgifterna nedan."}</div>}>
+                      {(src) => <img class="tipset-swish-qr" src={src()} alt={`Swish QR-kod för ${sek(payment().total)} till Nilsby IK, meddelande ${payment().code}`} />}
+                    </Show>
+                    <div class="swish-details"><span>SWISHNUMMER</span><strong>{SWISH_NUMBER}</strong><span>BELOPP</span><strong>{sek(payment().total)}</strong><span>MEDDELANDE</span><strong>{payment().code}</strong></div>
+                    <p class="payment-review-note">När du har swishat trycker du på ”Betalad”. Din betalning kontrolleras manuellt innan tipslapparna visas i ställningen.</p>
+                    <button type="button" class="button button-blue tipset-paid-button" onClick={() => { setPaymentMarked(true); setCoupons([emptyCoupon(matchCount())]); window.scrollTo({ top: 0, behavior: "smooth" }); }}>BETALAD <span>→</span></button>
+                  </dialog>
+                </div>}
               </Show>
             </>}
           </Show>
