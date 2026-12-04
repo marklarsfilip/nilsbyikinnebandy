@@ -21,6 +21,8 @@ export type TipsetOverview = {
   min_second_prize_sek: number;
   closes_at: string;
   is_open: boolean;
+  /** The admin has published the answer key; only then are tie-breaker answers public. */
+  results_published: boolean;
   approved_tickets: number;
   pot_sek: number;
   first_prize_sek: number;
@@ -28,11 +30,12 @@ export type TipsetOverview = {
   matches: TipsetMatch[];
 };
 
+/** A coupon as the public standings return it. The server sends null for picks of unfinished matches and for the tie-breaker until the answer key is published. */
 export type TipsetStandingTicket = {
   id: string;
   display_name: string;
-  picks: TipsetPick[];
-  tiebreaker_goals: number;
+  picks: (TipsetPick | null)[];
+  tiebreaker_goals: number | null;
   created_at: string;
 };
 
@@ -56,7 +59,7 @@ export type RankedTicket = {
   ticket: TipsetStandingTicket;
   rank: number;
   correct: number;
-  /** Distance between the tie-breaker guess and Nilsby's actual total; only set once every match has a result. */
+  /** Distance between the tie-breaker guess and Nilsby's actual total; only set once the answer key is published. */
   tiebreakerDiff: number | null;
 };
 
@@ -86,7 +89,7 @@ export function rankTickets(tickets: TipsetStandingTicket[], matches: TipsetMatc
     ticket,
     rank: 0,
     correct: counted.reduce((sum, match) => sum + (match.outcome && ticket.picks[match.position - 1] === match.outcome ? 1 : 0), 0),
-    tiebreakerDiff: goals == null ? null : Math.abs(ticket.tiebreaker_goals - goals),
+    tiebreakerDiff: goals == null || ticket.tiebreaker_goals == null ? null : Math.abs(ticket.tiebreaker_goals - goals),
   }));
 
   scored.sort((a, b) =>

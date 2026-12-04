@@ -4,6 +4,16 @@ import { For, Show, createMemo, createSignal, onMount } from "solid-js";
 import { supabase } from "../../lib/supabase";
 import { matchDate, nilsbyGoals, rankTickets, sek, type TipsetOverview, type TipsetStandingTicket } from "../../lib/tipset";
 
+/** Fixed blurred stand-in for a value the server withholds. It never contains the real value. */
+function HiddenValue(props: { placeholder: string; label: string }) {
+  return (
+    <span class="pick-cell is-hidden" title={props.label}>
+      <span class="hidden-value-blur" aria-hidden="true">{props.placeholder}</span>
+      <span class="sr-only">{props.label}</span>
+    </span>
+  );
+}
+
 export default function TipsetStandingsPage() {
   const [overview, setOverview] = createSignal<TipsetOverview | null>(null);
   const [tickets, setTickets] = createSignal<TipsetStandingTicket[]>([]);
@@ -113,16 +123,18 @@ export default function TipsetStandingsPage() {
                             <For each={matches()}>{(match) => {
                               const pick = entry.ticket.picks[match.position - 1];
                               const counted = () => match.outcome !== null && match.position <= selectedUpto();
-                              return <td class="pick-col"><span class="pick-cell" classList={{ "is-right": counted() && pick === match.outcome, "is-wrong": counted() && pick !== match.outcome }}>{pick}</span></td>;
+                              return <td class="pick-col"><Show when={pick} fallback={<HiddenValue placeholder="X" label="Tipset visas när matchen är spelad" />}>
+                                <span class="pick-cell" classList={{ "is-right": counted() && pick === match.outcome, "is-wrong": counted() && pick !== match.outcome }}>{pick}</span>
+                              </Show></td>;
                             }}</For>
                             <td><b>{entry.correct}</b></td>
-                            <td>{entry.ticket.tiebreaker_goals}<Show when={entry.tiebreakerDiff !== null}><small> (±{entry.tiebreakerDiff})</small></Show></td>
+                            <td><Show when={entry.ticket.tiebreaker_goals != null} fallback={<HiddenValue placeholder="00" label="Svaret visas när facit är publicerat" />}>{entry.ticket.tiebreaker_goals}<Show when={entry.tiebreakerDiff !== null}><small> (±{entry.tiebreakerDiff})</small></Show></Show></td>
                           </tr>
                         )}</For>
                       </tbody>
                     </table>
                   </div>
-                  <p class="data-note tipset-footnote">Vid lika antal rätt avgör utslagsfrågan: närmast Nilsbys totala antal mål efter sista matchen vinner.</p>
+                  <p class="data-note tipset-footnote">Andras tips visas först när matchen är spelad, och svaren på utslagsfrågan när facit är publicerat. Vid lika antal rätt avgör utslagsfrågan: närmast Nilsbys totala antal mål efter sista matchen vinner.</p>
                 </Show>
               </section>
             </>}

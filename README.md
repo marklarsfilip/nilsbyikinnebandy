@@ -50,6 +50,7 @@ Lagerantal hanteras per storleksvariant i admin. Vid migreringen fördelas befin
 - Bara verifierade lappar syns publikt, via `get_tipset_standings`, med förnamn och efternamnsinitial. Telefonnummer lämnar aldrig adminvyn.
 - Potten är 50 % av verifierade insatser men minst 2 000 kr till ettan och 500 kr till tvåan; när halva insatserna överstiger 2 500 kr växer båda priserna i samma proportion. Pris, andel och garantibelopp ändras i tabellen `tipset_rounds`.
 - Vid lika antal rätt avgör närmast gissning på Nilsbys totala mål. Är även den lika delar tipparna placering.
+- Andras tips skyddas på serversidan (`20261204170000_tipset_hide_open_picks.sql`): `get_tipset_standings` returnerar null för tips i matcher utan resultat och för utslagssvaret tills alla resultat finns och en admin har publicerat facit (`tipset_rounds.results_published_at`, knappen "Publicera facit" i admin). Ställningen visar en fast suddad platshållare med skärmläsartext i stället.
 
 ## Nästa steg
 

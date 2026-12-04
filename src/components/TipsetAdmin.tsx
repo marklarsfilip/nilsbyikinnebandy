@@ -13,6 +13,7 @@ const statusLabel = { pending: "Inväntar Swish", approved: "Verifierad", reject
 export function TipsetAdmin(props: { session: Session }) {
   const [tickets, setTickets] = createSignal<TipsetTicketRow[]>([]);
   const [matches, setMatches] = createSignal<TipsetMatch[]>([]);
+  const [round, setRound] = createSignal<{ id: string; results_published_at: string | null } | null>(null);
   const [scores, setScores] = createSignal<Record<string, { home: string; away: string }>>({});
   const [filter, setFilter] = createSignal<StatusFilter>("pending");
   const [search, setSearch] = createSignal("");
@@ -24,7 +25,7 @@ export function TipsetAdmin(props: { session: Session }) {
     if (!supabase) return;
     setLoading(true);
     setError("");
-    const [ticketResult, matchResult] = await Promise.all([
+    const [ticketResult, matchResult, roundResult] = await Promise.all([
       supabase
         .from("tipset_tickets")
         .select("id,purchase_id,purchase_code,ticket_number,first_name,last_name,phone,picks,tiebreaker_goals,price_sek,payment_status,payment_reviewed_at,created_at")
@@ -35,10 +36,18 @@ export function TipsetAdmin(props: { session: Session }) {
         .select("id,position,home_team,away_team,nilsby_is_home,starts_at,home_score,away_score,outcome")
         .order("position", { ascending: true })
         .returns<TipsetMatch[]>(),
+      supabase
+        .from("tipset_rounds")
+        .select("id,results_published_at")
+        .eq("active", true)
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle(),
     ]);
-    if (ticketResult.error || matchResult.error) setError("Tipsdata kunde inte hämtas.");
+    if (ticketResult.error || matchResult.error || roundResult.error) setError("Tipsdata kunde inte hämtas.");
     else {
       setTickets(ticketResult.data ?? []);
+      setRound(roundResult.data as { id: string; results_published_at: string | null } | null);
       setMatches(matchResult.data ?? []);
       setScores(Object.fromEntries((matchResult.data ?? []).map((match) => [match.id, { home: match.home_score?.toString() ?? "", away: match.away_score?.toString() ?? "" }])));
     }
@@ -103,6 +112,21 @@ export function TipsetAdmin(props: { session: Session }) {
     else {
       setError("");
       setNotice(clear ? `Resultatet för match ${match.position} är borttaget.` : `Resultatet ${home}–${away} är sparat för match ${match.position}.`);
+      await load();
+    }
+  };
+
+  const allDecided = () => matches().length > 0 && matches().every((match) => match.outcome !== null);
+
+  const setPublished = async (publish: boolean) => {
+    const current = round();
+    if (!supabase || !current) return;
+    if (publish && !window.confirm("Publicera facit? Allas svar på utslagsfrågan blir synliga i den publika ställningen.")) return;
+    const { error: updateError } = await supabase.from("tipset_rounds").update({ results_published_at: publish ? new Date().toISOString() : null }).eq("id", current.id);
+    if (updateError) setError("Facit kunde inte " + (publish ? "publiceras." : "avpubliceras."));
+    else {
+      setError("");
+      setNotice(publish ? "Facit är publicerat. Utslagssvaren syns nu i ställningen." : "Facit är avpublicerat. Utslagssvaren är dolda igen.");
       await load();
     }
   };
@@ -194,6 +218,18 @@ export function TipsetAdmin(props: { session: Session }) {
             </li>
           )}</For>
         </ol>
+        <div class="tipset-publish">
+          <p>
+            <Show when={round()?.results_published_at} fallback={allDecided()
+              ? "Alla resultat är ifyllda. Publicera facit för att visa allas svar på utslagsfrågan."
+              : "Utslagssvaren är dolda publikt tills alla resultat är ifyllda och facit är publicerat."}>
+              {(published) => <>Facit publicerades {dateTime(published())}. Utslagssvaren är synliga.</>}
+            </Show>
+          </p>
+          <Show when={round()?.results_published_at} fallback={<button class="button button-blue" disabled={!allDecided()} onClick={() => void setPublished(true)}>PUBLICERA FACIT</button>}>
+            <button class="button button-light" onClick={() => void setPublished(false)}>AVPUBLICERA</button>
+          </Show>
+        </div>
       </section>
     </div>
   );
