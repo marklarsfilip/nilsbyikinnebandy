@@ -558,6 +558,16 @@ footer {
 .admin-payment-actions .button { min-height: 42px; padding: 0 13px; font-size: 11px; }
 
 /* ---------- 50/50-tipset ---------- */
+.tipset-deadline { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; margin: 0 var(--gutter) 24px; padding: 14px 20px; border-left: 4px solid var(--red); border-radius: 4px; background: var(--red-tint); }
+.tipset-deadline span { color: var(--red); font-size: 13px; font-weight: 700; letter-spacing: 1.6px; }
+.tipset-deadline strong { font: 800 26px/1 var(--display); text-transform: uppercase; }
+.tipset-standings-link { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 520px; margin: 0 var(--gutter) 24px; padding: 16px 20px; border: 2px solid var(--blue); border-radius: 6px; color: var(--blue); font: 800 22px/1.1 var(--display); text-transform: uppercase; transition: background .15s, color .15s; }
+.tipset-standings-link small { display: block; margin-bottom: 3px; color: var(--muted); font: 700 12px/1.2 "DM Sans", Arial, sans-serif; letter-spacing: 1.2px; }
+.tipset-standings-link b { font-size: 26px; transition: transform .15s; }
+.tipset-standings-link:hover { background: var(--blue); color: var(--white); }
+.tipset-standings-link:hover small { color: var(--blue-tint); }
+.tipset-standings-link:hover b { transform: translateX(4px); }
+.tipset-deadline + .tipset-standings-link { margin-top: -8px; }
 .tipset-pot { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0 var(--gutter) 40px; }
 .pot-card { display: flex; flex-direction: column; gap: 6px; padding: 22px 24px; border-radius: 8px; background: var(--soft); }
 .pot-card span { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: 1.2px; }
@@ -568,6 +578,17 @@ footer {
 .pot-meta strong { color: var(--blue); }
 .pot-note { grid-column: 1 / -1; max-width: 760px; margin: 0; color: var(--muted); font-size: 14px; }
 .tipset-complete { margin: 0 var(--gutter) 40px; }
+
+.tipset-teaser { background: var(--soft); }
+.tipset-teaser-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px; align-items: start; }
+.tipset-teaser-pot { display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 16px; padding: 28px; border-radius: 8px; background: var(--ink); color: var(--white); }
+.tipset-teaser-pot > div:not(.tipset-teaser-actions) { display: flex; flex-direction: column; gap: 6px; }
+.tipset-teaser-pot span { color: var(--muted-dark); font-size: 12px; font-weight: 700; letter-spacing: 1.2px; }
+.tipset-teaser-pot strong { font: 900 clamp(40px, 5vw, 64px)/1 var(--display); letter-spacing: -.5px; }
+.tipset-teaser-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+.tipset-teaser-actions .button span { color: inherit; font-size: 18px; letter-spacing: 0; }
+.tipset-teaser .table-row strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tipset-teaser .table-head > :last-child, .tipset-teaser .table-row > b { text-align: right; }
 
 .tipset-form { display: flex; flex-direction: column; gap: 24px; max-width: 960px; margin: 0 var(--gutter); }
 .tipset-form-intro h2 { margin-bottom: 6px; font: 800 30px/1 var(--display); text-transform: uppercase; }
@@ -756,6 +777,10 @@ footer {
   .admin-toolbar nav { gap: 0; }
   .admin-toolbar nav button, .admin-signout { padding: 10px 8px; font-size: 13px; }
   .tipset-pot { grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 28px; }
+  .tipset-teaser-grid { grid-template-columns: 1fr; }
+  .tipset-teaser-pot { padding: 22px; }
+  .tipset-teaser-actions .button { width: 100%; justify-content: space-between; }
+  .tipset-standings-link { font-size: 20px; }
   .pot-first { grid-column: 1 / -1; }
   .pot-card { padding: 16px 18px; }
   .coupon { padding: 22px 16px 18px; }

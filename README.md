@@ -43,7 +43,7 @@ Lagerantal hanteras per storleksvariant i admin. Vid migreringen fördelas befin
 
 ## 50/50-tipset
 
-`/tipset` säljer tipslappar för Nilsby IK:s matcher efter nyår och `/tipset/stallning` visar verifierade lappar rättade match för match, med sök på förnamn. Schemat ligger i `supabase/migrations/20261204120000_tipset_5050.sql`, som också lägger in vårens omgång (100 kr per lapp efter `20261204150000_tipset_price_100.sql`, sju matcher, stänger när första matchen startar).
+`/tipset` säljer tipslappar för Nilsby IK:s matcher efter nyår och `/tipset/stallning` visar verifierade lappar rättade match för match, med sök på förnamn. Schemat ligger i `supabase/migrations/20261204120000_tipset_5050.sql`, som också lägger in vårens omgång (100 kr per lapp efter `20261204150000_tipset_price_100.sql`, sju matcher, stänger kl. 12:00 samma dag som första matchen efter `20261204160000_tipset_close_at_noon.sql`). Startsidan har ett block med prispotten och topplistan som länkar till ställningen.
 
 - Besökaren fyller i en eller flera lappar med förnamn, efternamn, mobilnummer, 1/X/2 per match och utslagsfrågan (Nilsbys totala antal mål). RPC:n `submit_tipset_tickets` validerar och sparar lapparna som väntande och returnerar en köpkod som skrivs som Swish-meddelande till 123 516 13 77.
 - Under `/admin` → 50/50-tipset stäms köpen av mot Swish-kontot (kod, belopp, nummer) och verifieras eller avvisas, per lapp eller för hela köpet. Där fylls också matchresultaten i.

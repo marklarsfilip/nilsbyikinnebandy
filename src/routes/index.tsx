@@ -2,6 +2,7 @@ import { Title, Meta } from "@solidjs/meta";
 import { createAsync } from "@solidjs/router";
 import { For, Show } from "solid-js";
 import { PlayerAvatar, TeamLogo } from "../components/Avatars";
+import { TipsetTeaser } from "../components/TipsetTeaser";
 import { formatGameDate, getGames, getNilsbyPlayerStats, getStandings, sortGames } from "../lib/solidsport";
 
 export default function Home() {
@@ -85,6 +86,8 @@ export default function Home() {
               </article>
             </div>
           </section>
+
+          <TipsetTeaser />
 
           <section class="club-band" id="klubb">
             <div class="club-copy"><p class="eyebrow">Föreningens värdeord</p><h2>Stolthet<br /><em>och passion.</em></h2><p>Innebandy med hemmaplan i ECG Arena, Kil. Kom och heja!</p></div>

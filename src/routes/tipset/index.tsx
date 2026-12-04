@@ -122,24 +122,30 @@ export default function TipsetPage() {
   return (
     <>
       <Title>50/50-tipset — Nilsby IK Innebandy</Title>
-      <Meta name="description" content="Tippa Nilsby IK:s vårmatcher och stöd klubben. Hälften av insatserna går till vinnarna." />
+      <Meta name="description" content="Tippa Nilsby IK:s vårmatcher och stöd klubben." />
       <main class="page-content tipset-page">
         <section class="page-heading compact-heading">
           <p class="eyebrow dark-eyebrow">STÖD NILSBY IK</p>
           <h1>50/50-<br /><em>TIPSET.</em></h1>
-          <p>Tippa 1, X eller 2 i Nilsbys matcher efter nyår. Hälften av insatserna går till vinnarna, hälften till klubben.</p>
+          <p>Tippa 1, X eller 2 i Nilsbys matcher efter nyår.</p>
         </section>
 
         <Show when={!loading()} fallback={<div class="empty-state-card"><h2>Laddar tipset.</h2><p>Hämtar matcher och prispott.</p></div>}>
           <Show when={!loadError() && overview()} fallback={<div class="empty-state-card"><h2>Tipset är inte öppet.</h2><p>{loadError() || "Det finns ingen tipsomgång just nu."}</p></div>}>
             {(round) => <>
+              <Show when={round().is_open}>
+                <p class="tipset-deadline"><span>SISTA CHANSEN</span><strong>{matchDate(round().closes_at)}</strong></p>
+              </Show>
+              <A class="tipset-standings-link" href="/tipset/stallning">
+                <span><small>Rättas match för match</small>Se ställningen och sök tippare</span>
+                <b aria-hidden="true">→</b>
+              </A>
               <section class="tipset-pot" aria-label="Prispott">
                 <div class="pot-card pot-first"><span>1:A PRIS</span><strong>{sek(round().first_prize_sek)}</strong></div>
                 <div class="pot-card"><span>2:A PRIS</span><strong>{sek(round().second_prize_sek)}</strong></div>
                 <div class="pot-card pot-meta"><span>VERIFIERADE LAPPAR</span><strong>{round().approved_tickets}</strong></div>
                 <p class="pot-note">
                   Potten är {Math.round(round().prize_share * 100)} % av alla verifierade insatser och fördelas som {sek(round().min_first_prize_sek)} : {sek(round().min_second_prize_sek)}, men blir aldrig lägre än just {sek(round().min_first_prize_sek)} och {sek(round().min_second_prize_sek)}.
-                  {" "}<A class="text-link" href="/tipset/stallning">Följ ställningen →</A>
                 </p>
               </section>
 
@@ -158,7 +164,7 @@ export default function TipsetPage() {
                 <form class="tipset-form" onSubmit={submit} novalidate>
                   <div class="tipset-form-intro">
                     <h2>FYLL I DINA LAPPAR</h2>
-                    <p>{sek(round().price_sek)} per lapp. Sista chansen {matchDate(round().closes_at)}. Varje lapp har eget namn och mobilnummer, så du kan köpa åt hela familjen.</p>
+                    <p>{sek(round().price_sek)} per lapp. Varje lapp har eget namn och mobilnummer, så du kan köpa åt hela familjen.</p>
                   </div>
 
                   <Index each={coupons}>{(coupon, index) => {
