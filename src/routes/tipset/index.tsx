@@ -271,7 +271,7 @@ export default function TipsetPage() {
                     );
                   }}</Index>
 
-                  <button type="button" class="button button-light coupon-add" onClick={addCoupon} disabled={coupons.length >= 20}>LÄGG TILL EN LAPP <span>＋</span></button>
+                  <button type="button" class="button button-light coupon-add" onClick={addCoupon} disabled={coupons.length >= 20}>LÄGG TILL OCH FYLL I EN TILL LAPP <span>＋</span></button>
 
                   <div class="tipset-summary">
                     <p>{coupons.length} {coupons.length === 1 ? "lapp" : "lappar"} × {sek(round().price_sek)}<strong>{sek(total())}</strong></p>
