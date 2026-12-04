@@ -602,9 +602,13 @@ footer {
 .tipset-payment-modal > p:not(.eyebrow) { color: var(--muted); line-height: 1.5; }
 .tipset-payment-modal .eyebrow { margin: 0 0 10px; }
 .tipset-swish-qr { display: block; width: min(260px, 72vw); height: auto; margin: 18px auto; border: 1px solid var(--line); border-radius: 4px; background: white; }
+.tipset-qr-hint { margin: -8px 0 16px; color: var(--muted); font-size: 13px; text-align: center; }
+.tipset-mobile-payment { display: none; width: 100%; justify-content: space-between; margin: 16px 0 0; }
 .tipset-qr-placeholder { display: grid; place-items: center; min-height: 120px; margin: 18px 0; padding: 18px; border: 1px dashed var(--line); border-radius: 6px; color: var(--muted); text-align: center; }
 .tipset-payment-modal .swish-details { margin: 18px 0; padding: 16px; }
-.tipset-paid-button { width: 100%; justify-content: space-between; margin-top: 16px; }
+.tipset-payment-actions { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 10px; margin-top: 16px; }
+.tipset-cancel-payment { justify-content: center; padding: 0 12px; font-size: 13px; }
+.tipset-paid-button { width: 100%; justify-content: space-between; margin: 0; }
 .tipset-confirmation { max-width: 760px; }
 .tipset-confirmation h2 { margin-bottom: 12px; font: 900 clamp(34px, 7vw, 52px)/1 var(--display); text-transform: uppercase; }
 .tipset-confirmation .button { margin-top: 20px; }
@@ -843,6 +847,8 @@ footer {
   .tipset-admin-totals { grid-template-columns: 1fr; }
   .tipset-payment-modal .swish-details { gap: 7px 12px; padding: 14px; }
   .tipset-payment-modal .swish-details strong { font-size: 15px; }
+  .tipset-desktop-payment { display: none; }
+  .tipset-mobile-payment { display: inline-flex; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,5 +1,6 @@
 import { Title, Meta } from "@solidjs/meta";
 import { A } from "@solidjs/router";
+import QRCode from "qrcode";
 import { For, Index, Show, createSignal, onMount } from "solid-js";
 import { createStore, produce } from "solid-js/store";
 import { supabase } from "../../lib/supabase";
@@ -14,7 +15,20 @@ type Coupon = {
   tiebreaker: string;
 };
 
-type Submitted = { code: string; tickets: number; total: number };
+type Submitted = { code: string; tickets: number; total: number; paymentUrl: string };
+type TicketSubmission = {
+  first_name: string;
+  last_name: string;
+  phone: string;
+  picks: TipsetPick[];
+  tiebreaker_goals: string;
+};
+
+const PURCHASE_CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const createPurchaseCode = () => {
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  return `T${Array.from(bytes, (byte) => PURCHASE_CODE_ALPHABET[byte % PURCHASE_CODE_ALPHABET.length]).join("")}`;
+};
 
 let couponKey = 0;
 const emptyCoupon = (matchCount: number, from?: Coupon): Coupon => ({
@@ -43,11 +57,14 @@ export default function TipsetPage() {
   const [showErrors, setShowErrors] = createSignal(false);
   const [busy, setBusy] = createSignal(false);
   const [submitError, setSubmitError] = createSignal("");
+  const [paymentError, setPaymentError] = createSignal("");
   const [submitted, setSubmitted] = createSignal<Submitted | null>(null);
+  const [pendingTickets, setPendingTickets] = createSignal<TicketSubmission[] | null>(null);
   const [paymentMarked, setPaymentMarked] = createSignal(false);
   const [qrImage, setQrImage] = createSignal("");
   const [qrLoading, setQrLoading] = createSignal(false);
   const [requestId, setRequestId] = createSignal("");
+  let qrGeneration = 0;
 
   const matchCount = () => overview()?.matches.length ?? 0;
   const total = () => coupons.length * (overview()?.price_sek ?? 0);
@@ -86,29 +103,40 @@ export default function TipsetPage() {
     setRequestId("");
   };
 
+  const swishPaymentUrl = (payment: Pick<Submitted, "code" | "total">) => {
+    const url = new URL("https://app.swish.nu/1/p/sw/");
+    url.searchParams.set("sw", SWISH_NUMBER.replace(/\s/g, ""));
+    url.searchParams.set("amt", String(payment.total));
+    url.searchParams.set("msg", payment.code);
+    return url.toString();
+  };
+
   const loadSwishQr = async (payment: Submitted) => {
+    const generation = ++qrGeneration;
     setQrLoading(true);
     try {
-      const response = await fetch("https://mpc.getswish.net/qrg-swish/api/v1/prefilled", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          format: "png",
-          payee: { value: Number(SWISH_NUMBER.replace(/\s/g, "")) },
-          amount: { value: payment.total },
-          message: { value: payment.code },
-          size: 400,
-        }),
+      const image = await QRCode.toDataURL(payment.paymentUrl, {
+        errorCorrectionLevel: "M",
+        margin: 2,
+        width: 400,
+        color: { dark: "#123b2c", light: "#ffffff" },
       });
-      if (!response.ok) return;
-      const image = await response.blob();
-      if (!image.type.startsWith("image/")) return;
-      setQrImage(URL.createObjectURL(image));
+      if (generation === qrGeneration) setQrImage(image);
     } catch {
-      // The payment instructions remain available if the QR service is unavailable.
+      // The payment instructions remain available if local QR generation fails.
     } finally {
-      setQrLoading(false);
+      if (generation === qrGeneration) setQrLoading(false);
     }
+  };
+
+  const cancelPayment = () => {
+    qrGeneration += 1;
+    setSubmitted(null);
+    setPendingTickets(null);
+    setQrImage("");
+    setQrLoading(false);
+    setPaymentError("");
+    setRequestId("");
   };
 
   const submit = async (event: SubmitEvent) => {
@@ -119,30 +147,55 @@ export default function TipsetPage() {
       setSubmitError("Någon lapp är inte komplett. Se markeringarna ovan.");
       return;
     }
-    const idempotencyKey = requestId() || crypto.randomUUID();
-    setRequestId(idempotencyKey);
-    setBusy(true);
     setSubmitError("");
-    const { data, error } = await supabase.rpc("submit_tipset_tickets", {
-      p_request_id: idempotencyKey,
-      p_tickets: coupons.map((coupon) => ({
+    setPaymentError("");
+    setQrImage("");
+    setPendingTickets(coupons.map((coupon) => ({
         first_name: coupon.firstName.trim(),
         last_name: coupon.lastName.trim(),
         phone: coupon.phone.replace(/[^0-9+]/g, ""),
-        picks: coupon.picks,
+        picks: coupon.picks as TipsetPick[],
         tiebreaker_goals: coupon.tiebreaker.trim(),
-      })),
+      })));
+    const payment = {
+      code: createPurchaseCode(),
+      tickets: coupons.length,
+      total: total(),
+      paymentUrl: "",
+    };
+    payment.paymentUrl = swishPaymentUrl(payment);
+    setSubmitted(payment);
+    void loadSwishQr(payment);
+    setShowErrors(false);
+  };
+
+  const confirmPayment = async () => {
+    const payment = submitted();
+    const tickets = pendingTickets();
+    if (!supabase || busy() || !payment || !tickets) return;
+    const idempotencyKey = requestId() || crypto.randomUUID();
+    setRequestId(idempotencyKey);
+    setBusy(true);
+    setPaymentError("");
+    const { data, error } = await supabase.rpc("submit_tipset_tickets", {
+      p_request_id: idempotencyKey,
+      p_purchase_code: payment.code,
+      p_tickets: tickets,
     });
-    if (error || !data?.purchase_code) {
-      setSubmitError(error?.message.includes("TIPSET_CLOSED")
-        ? "Tipset har stängt för nya lappar."
-        : "Lapparna kunde inte skickas. Kontrollera uppgifterna och försök igen.");
+    const saved = data?.purchase_code === payment.code
+      && Number(data?.tickets) === payment.tickets
+      && Number(data?.total_sek) === payment.total;
+    if (error || !saved) {
+      setPaymentError(error?.message.includes("TIPSET_CLOSED")
+        ? "Tipset har stängt innan lapparna hann registreras. Kontakta föreningen om du redan har swishat."
+        : "Lapparna kunde inte registreras just nu. Försök igen. Om du redan har swishat ska du inte betala en gång till.");
     } else {
-      const payment = { code: data.purchase_code, tickets: data.tickets, total: data.total_sek };
-      setSubmitted(payment);
-      void loadSwishQr(payment);
-      setShowErrors(false);
+      setPaymentMarked(true);
+      setCoupons([emptyCoupon(matchCount())]);
+      setPendingTickets(null);
+      setPaymentError("");
       setRequestId("");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
     setBusy(false);
   };
@@ -232,20 +285,20 @@ export default function TipsetPage() {
                     <p>{coupons.length} {coupons.length === 1 ? "lapp" : "lappar"} × {sek(round().price_sek)}<strong>{sek(total())}</strong></p>
                     <p class="payment-review-note">Efter att du skickat lapparna får du en kod att skriva som meddelande när du swishar till {SWISH_NUMBER}. Lapparna deltar när betalningen är verifierad.</p>
                     <Show when={submitError()}><p class="admin-error" role="alert">{submitError()}</p></Show>
-                    <button type="submit" class="button button-blue" disabled={busy() || !supabase}>{busy() ? "SKICKAR…" : `SKICKA OCH BETALA ${sek(total())}`}<span>→</span></button>
+                    <button type="submit" class="button button-blue" disabled={busy() || !supabase}>{`FORTSÄTT TILL BETALNING ${sek(total())}`}<span>→</span></button>
                   </div>
                 </form>}>
-                  {() => <section class="empty-state-card order-complete tipset-complete tipset-confirmation" aria-live="polite">
+                  <section class="empty-state-card order-complete tipset-complete tipset-confirmation" aria-live="polite">
                     <p class="eyebrow dark-eyebrow">BETALNING · {submitted()?.code}</p>
                     <h2>Tack för ditt tips!</h2>
                     <p>{submitted()?.tickets === 1 ? "Din tipslapp är inskickad" : `Dina ${submitted()?.tickets} tipslappar är inskickade`} och väntar på kontroll av Swish-betalningen.</p>
                     <p class="payment-review-note">Vi kontrollerar din Swish-betalning och dina tipslappar manuellt. När betalningen är godkänd visas lapparna i ställningen med ditt förnamn och efternamnsinitial. Följ dem på /tipset/stallning.</p>
                     <A class="button button-blue" href="/tipset/stallning">FÖLJ STÄLLNINGEN <span>→</span></A>
-                  </section>}
+                  </section>
                 </Show>
               </Show>
 
-              <Show when={submitted() && !paymentMarked()}>
+              <Show when={!paymentMarked() ? submitted() : null}>
                 {(payment) => <div class="tipset-modal-backdrop">
                   <dialog class="tipset-payment-modal" ref={(element) => queueMicrotask(() => {
                     if (!element.isConnected || element.open) return;
@@ -259,12 +312,20 @@ export default function TipsetPage() {
                     <p class="eyebrow dark-eyebrow">50/50-TIPSET · {payment().code}</p>
                     <h2 id="tipset-payment-title">Swisha för att slutföra</h2>
                     <p>Öppna Swish och betala beloppet nedan till Nilsby IK. Skriv tipskoden som meddelande så hittar vi dina lappar.</p>
-                    <Show when={qrImage()} fallback={<div class="tipset-qr-placeholder" aria-live="polite">{qrLoading() ? "Skapar Swish-QR…" : "QR-kod kunde inte hämtas. Använd uppgifterna nedan."}</div>}>
-                      {(src) => <img class="tipset-swish-qr" src={src()} alt={`Swish QR-kod för ${sek(payment().total)} till Nilsby IK, meddelande ${payment().code}`} />}
-                    </Show>
+                    <div class="tipset-desktop-payment">
+                      <Show when={qrImage()} fallback={<div class="tipset-qr-placeholder" aria-live="polite">{qrLoading() ? "Skapar Swish-QR…" : "QR-koden kunde inte skapas."}</div>}>
+                        {(src) => <img class="tipset-swish-qr" src={src()} alt={`QR-kod med Swish-betalning ${sek(payment().total)} till Nilsby IK, meddelande ${payment().code}`} />}
+                      </Show>
+                      <p class="tipset-qr-hint">Skanna koden med mobilens kamera för att öppna betalningen i Swish.</p>
+                    </div>
                     <div class="swish-details"><span>SWISHNUMMER</span><strong>{SWISH_NUMBER}</strong><span>BELOPP</span><strong>{sek(payment().total)}</strong><span>MEDDELANDE</span><strong>{payment().code}</strong></div>
-                    <p class="payment-review-note">När du har swishat trycker du på ”Betalad”. Din betalning kontrolleras manuellt innan tipslapparna visas i ställningen.</p>
-                    <button type="button" class="button button-blue tipset-paid-button" onClick={() => { setPaymentMarked(true); setCoupons([emptyCoupon(matchCount())]); window.scrollTo({ top: 0, behavior: "smooth" }); }}>BETALAD <span>→</span></button>
+                    <p class="payment-review-note">När du har swishat trycker du på ”Jag har betalat”. Betalningen kontrolleras manuellt. Om du avbryter sparas inga tipslappar.</p>
+                    <Show when={paymentError()}><p class="admin-error" role="alert">{paymentError()}</p></Show>
+                    <a class="button button-blue tipset-mobile-payment" href={payment().paymentUrl}>ÖPPNA SWISH OCH BETALA <span>→</span></a>
+                    <div class="tipset-payment-actions">
+                      <button type="button" class="button button-light tipset-cancel-payment" disabled={busy()} onClick={cancelPayment}>AVBRYT BETALNING</button>
+                      <button type="button" class="button button-blue tipset-paid-button" disabled={busy()} onClick={() => void confirmPayment()}>{busy() ? "SPARAR TIPSLAPPAR…" : "JAG HAR BETALAT"}<span>→</span></button>
+                    </div>
                   </dialog>
                 </div>}
               </Show>
