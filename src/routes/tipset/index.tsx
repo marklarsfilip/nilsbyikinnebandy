@@ -152,11 +152,25 @@ export default function TipsetPage() {
       <Title>50/50-tipset — Nilsby IK Innebandy</Title>
       <Meta name="description" content="Tippa Nilsby IK:s vårmatcher och stöd klubben." />
       <main class="page-content tipset-page">
-        <section class="page-heading compact-heading">
-          <p class="eyebrow dark-eyebrow">STÖD NILSBY IK</p>
-          <h1>50/50-<br /><em>TIPSET.</em></h1>
-          <p>Tippa 1, X eller 2 i Nilsbys matcher efter nyår.</p>
-        </section>
+        <div class="tipset-top-layout">
+          <section class="page-heading compact-heading tipset-page-heading">
+            <p class="eyebrow dark-eyebrow">STÖD NILSBY IK</p>
+            <h1>50/50-<br /><em>TIPSET.</em></h1>
+            <p>Tippa 1, X eller 2 i Nilsbys matcher efter nyår.</p>
+          </section>
+          <Show when={overview()}>
+            {(round) => <section class="tipset-pot tipset-pot--hero" aria-label="Prispott">
+              <div class="tipset-pot-heading">
+                <span class="tipset-coin-icon" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="17" stroke="currentColor" stroke-width="2.5"/><circle cx="20" cy="20" r="12" stroke="currentColor" stroke-width="1.5"/><path d="M23.7 14.7c-.8-.8-2-1.2-3.6-1.2-2.2 0-3.7 1.1-3.7 2.8 0 4 7.7 1.4 7.7 5.3 0 1.8-1.6 3.1-4 3.1-1.7 0-3.1-.6-4.1-1.7M20 11v18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </span>
+                <span class="tipset-pot-title"><strong>PRISPOTT</strong><small>{round().approved_tickets} verifierade lappar</small></span>
+              </div>
+              <div class="pot-card pot-first"><span>1:A PRIS</span><strong>{sek(round().first_prize_sek)}</strong></div>
+              <div class="pot-card"><span>2:A PRIS</span><strong>{sek(round().second_prize_sek)}</strong></div>
+            </section>}
+          </Show>
+        </div>
 
         <Show when={!loading()} fallback={<div class="empty-state-card"><h2>Laddar tipset.</h2><p>Hämtar matcher och prispott.</p></div>}>
           <Show when={!loadError() && overview()} fallback={<div class="empty-state-card"><h2>Tipset är inte öppet.</h2><p>{loadError() || "Det finns ingen tipsomgång just nu."}</p></div>}>
@@ -168,12 +182,6 @@ export default function TipsetPage() {
                 <span><small>Rättas match för match</small>Se ställningen och sök tippare</span>
                 <b aria-hidden="true">→</b>
               </A>
-              <section class="tipset-pot" aria-label="Prispott">
-                <div class="pot-card pot-first"><span>1:A PRIS</span><strong>{sek(round().first_prize_sek)}</strong></div>
-                <div class="pot-card"><span>2:A PRIS</span><strong>{sek(round().second_prize_sek)}</strong></div>
-                <div class="pot-card pot-meta"><span>VERIFIERADE LAPPAR</span><strong>{round().approved_tickets}</strong></div>
-              </section>
-
               <Show when={round().is_open} fallback={<div class="empty-state-card"><h2>Tipset har stängt.</h2><p>Inga nya lappar tas emot efter att första matchen startat. Följ hur det går i ställningen.</p><A class="button button-blue" href="/tipset/stallning">TILL STÄLLNINGEN <span>→</span></A></div>}>
                 <Show when={paymentMarked()} fallback={<form class="tipset-form" onSubmit={submit} novalidate>
                   <div class="tipset-form-intro">
@@ -239,7 +247,15 @@ export default function TipsetPage() {
 
               <Show when={submitted() && !paymentMarked()}>
                 {(payment) => <div class="tipset-modal-backdrop">
-                  <dialog class="tipset-payment-modal" ref={(element) => element.showModal()} aria-labelledby="tipset-payment-title" onCancel={(event) => event.preventDefault()}>
+                  <dialog class="tipset-payment-modal" ref={(element) => queueMicrotask(() => {
+                    if (!element.isConnected || element.open) return;
+                    try {
+                      element.showModal();
+                    } catch {
+                      element.setAttribute("open", "");
+                      element.closest(".tipset-modal-backdrop")?.classList.add("is-modal-fallback");
+                    }
+                  })} aria-labelledby="tipset-payment-title" onCancel={(event) => event.preventDefault()}>
                     <p class="eyebrow dark-eyebrow">50/50-TIPSET · {payment().code}</p>
                     <h2 id="tipset-payment-title">Swisha för att slutföra</h2>
                     <p>Öppna Swish och betala beloppet nedan till Nilsby IK. Skriv tipskoden som meddelande så hittar vi dina lappar.</p>

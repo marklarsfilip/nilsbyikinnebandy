@@ -558,6 +558,9 @@ footer {
 .admin-payment-actions .button { min-height: 42px; padding: 0 13px; font-size: 11px; }
 
 /* ---------- 50/50-tipset ---------- */
+.tipset-top-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(360px, .85fr); align-items: center; gap: clamp(24px, 5vw, 72px); margin: 0 var(--gutter) 18px; }
+.tipset-page-heading { padding: 48px 0 30px; }
+.tipset-page-heading h1 { font-size: clamp(56px, 7vw, 92px); }
 .tipset-deadline { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; margin: 0 var(--gutter) 24px; padding: 14px 20px; border-left: 4px solid var(--red); border-radius: 4px; background: var(--red-tint); }
 .tipset-deadline span { color: var(--red); font-size: 13px; font-weight: 700; letter-spacing: 1.6px; }
 .tipset-deadline strong { font: 800 26px/1 var(--display); text-transform: uppercase; }
@@ -569,6 +572,18 @@ footer {
 .tipset-standings-link:hover b { transform: translateX(4px); }
 .tipset-deadline + .tipset-standings-link { margin-top: -8px; }
 .tipset-pot { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0 var(--gutter) 40px; }
+.tipset-pot--hero { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-self: center; margin: 0 0 24px; padding: 22px; border: 1px solid #c8a951; border-radius: 12px; background: linear-gradient(145deg, #1d5b3e, #123b2c); color: #fffdf3; box-shadow: 0 14px 32px rgba(20, 57, 40, .16); }
+.tipset-pot-heading { display: flex; grid-column: 1 / -1; align-items: center; gap: 12px; margin-bottom: 4px; }
+.tipset-coin-icon { display: grid; flex: none; place-items: center; width: 44px; height: 44px; border: 1px solid rgba(241, 214, 137, .55); border-radius: 50%; color: #f0d47f; }
+.tipset-coin-icon svg { width: 30px; height: 30px; }
+.tipset-pot-title { display: flex; flex-direction: column; gap: 3px; }
+.tipset-pot-title strong { color: #f1d98c; font-size: 13px; letter-spacing: 1.7px; }
+.tipset-pot-title small { color: rgba(255, 253, 243, .76); font-size: 13px; }
+.tipset-pot--hero .pot-card { gap: 5px; padding: 13px 15px; border: 1px solid rgba(222, 209, 157, .24); border-radius: 7px; background: rgba(255, 255, 255, .08); }
+.tipset-pot--hero .pot-card span { color: #e4d8ae; }
+.tipset-pot--hero .pot-card strong { color: #fffdf3; font-size: clamp(25px, 2.5vw, 35px); }
+.tipset-pot--hero .pot-first { border-color: rgba(241, 214, 137, .55); background: rgba(11, 42, 30, .34); }
+.tipset-pot--hero .pot-first strong { color: #f4dc91; }
 .pot-card { display: flex; flex-direction: column; gap: 6px; padding: 22px 24px; border-radius: 8px; background: var(--soft); }
 .pot-card span { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: 1.2px; }
 .pot-card strong { font: 900 clamp(34px, 4vw, 52px)/1 var(--display); letter-spacing: -.5px; }
@@ -579,7 +594,9 @@ footer {
 .pot-note { grid-column: 1 / -1; max-width: 760px; margin: 0; color: var(--muted); font-size: 14px; }
 .tipset-complete { margin: 0 var(--gutter) 40px; }
 .tipset-modal-backdrop { display: contents; }
+.tipset-modal-backdrop.is-modal-fallback { position: fixed; z-index: 1000; inset: 0; display: grid; place-items: center; padding: 16px; background: rgba(13, 22, 34, .76); }
 .tipset-payment-modal { position: fixed; inset: 50% auto auto 50%; transform: translate(-50%, -50%); width: min(560px, calc(100vw - 32px)); max-height: min(92vh, 850px); overflow: auto; margin: 0; padding: clamp(22px, 5vw, 36px); border: 0; border-radius: 10px; background: var(--white); color: var(--ink); box-shadow: 0 24px 80px rgba(0,0,0,.3); }
+.tipset-modal-backdrop.is-modal-fallback .tipset-payment-modal { position: relative; inset: auto; transform: none; }
 .tipset-payment-modal::backdrop { background: rgba(13, 22, 34, .76); backdrop-filter: blur(3px); }
 .tipset-payment-modal h2 { margin: 0 0 10px; font: 900 clamp(30px, 7vw, 42px)/.98 var(--display); text-transform: uppercase; }
 .tipset-payment-modal > p:not(.eyebrow) { color: var(--muted); line-height: 1.5; }
@@ -700,6 +717,8 @@ footer {
   .hero { grid-template-columns: 1fr 1fr; min-height: 520px; }
   .stats-grid { grid-template-columns: 1fr; }
   .product-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .tipset-top-layout { grid-template-columns: 1fr; gap: 0; }
+  .tipset-pot--hero { width: min(100%, 620px); margin-bottom: 24px; }
 }
 
 /* ---------- Mobile ---------- */
@@ -765,6 +784,7 @@ footer {
 
   .page-content { padding-bottom: 64px; }
   .page-heading { padding: 44px var(--gutter) 28px; }
+  .tipset-page-heading { padding: 44px 0 24px; }
   .page-heading h1 { font-size: clamp(52px, 15vw, 80px); }
   .page-heading > p:last-of-type { font-size: 16px; }
   .schedule-row { grid-template-columns: 1fr; gap: 10px; padding: 20px 0; }
@@ -796,6 +816,9 @@ footer {
   .admin-toolbar nav { gap: 0; }
   .admin-toolbar nav button, .admin-signout { padding: 10px 8px; font-size: 13px; }
   .tipset-pot { grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 28px; }
+  .tipset-pot--hero { gap: 9px; padding: 16px; }
+  .tipset-pot--hero .pot-first { grid-column: auto; }
+  .tipset-pot--hero .pot-card { padding: 12px; }
   .tipset-teaser-grid { grid-template-columns: 1fr; }
   .tipset-teaser-pot { padding: 22px; }
   .tipset-teaser-actions .button { width: 100%; justify-content: space-between; }
