@@ -557,6 +557,103 @@ footer {
 .admin-payment-actions { flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .admin-payment-actions .button { min-height: 42px; padding: 0 13px; font-size: 11px; }
 
+/* ---------- 50/50-tipset ---------- */
+.tipset-pot { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0 var(--gutter) 40px; }
+.pot-card { display: flex; flex-direction: column; gap: 6px; padding: 22px 24px; border-radius: 8px; background: var(--soft); }
+.pot-card span { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: 1.2px; }
+.pot-card strong { font: 900 clamp(34px, 4vw, 52px)/1 var(--display); letter-spacing: -.5px; }
+.pot-first { background: var(--ink); color: var(--white); }
+.pot-first span { color: var(--muted-dark); }
+.pot-first strong { color: var(--white); }
+.pot-meta strong { color: var(--blue); }
+.pot-note { grid-column: 1 / -1; max-width: 760px; margin: 0; color: var(--muted); font-size: 14px; }
+.tipset-complete { margin: 0 var(--gutter) 40px; }
+
+.tipset-form { display: flex; flex-direction: column; gap: 24px; max-width: 960px; margin: 0 var(--gutter); }
+.tipset-form-intro h2 { margin-bottom: 6px; font: 800 30px/1 var(--display); text-transform: uppercase; }
+.tipset-form-intro p { margin: 0; color: var(--muted); }
+.coupon { position: relative; display: flex; flex-direction: column; gap: 20px; min-width: 0; margin: 0; padding: 26px 24px 24px; border: 1px solid var(--line); border-top: 4px solid var(--blue); border-radius: 8px; background: var(--white); }
+.coupon.has-problem { border-color: var(--red); }
+.coupon legend { padding: 0 8px; font: 800 22px/1 var(--display); letter-spacing: .5px; }
+.coupon-remove { position: absolute; top: 12px; right: 14px; padding: 6px 9px; border: 0; border-radius: 4px; background: transparent; color: var(--red); cursor: pointer; font: 600 13px "DM Sans", Arial, sans-serif; }
+.coupon-remove:hover { background: var(--red-tint); }
+.coupon-contact { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.coupon-contact label, .coupon-tiebreaker, .tipset-search { display: flex; flex-direction: column; gap: 7px; font-size: 14px; font-weight: 700; }
+.coupon input:not([type=radio]), .tipset-search input { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid #c9ced5; border-radius: 4px; background: var(--white); color: var(--ink); font: 500 15px "DM Sans", Arial, sans-serif; }
+.coupon input:not([type=radio]):focus, .tipset-search input:focus { outline: 2px solid var(--blue); outline-offset: 0; border-color: var(--blue); }
+.coupon-matches { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.coupon-matches li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.coupon-match-info { display: flex; flex-direction: column; min-width: 0; }
+.coupon-match-info strong { font: 800 20px/1.15 var(--display); text-transform: uppercase; }
+.coupon-match-info span { color: var(--muted); font-size: 13px; }
+.pick-group { display: flex; flex: none; gap: 6px; }
+.pick { position: relative; cursor: pointer; }
+.pick input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.pick span { display: grid; place-items: center; width: 46px; height: 46px; border: 1.5px solid #c9ced5; border-radius: 6px; background: var(--white); font: 800 20px/1 var(--display); transition: background .12s, border-color .12s, color .12s; }
+.pick:hover span { border-color: var(--blue); }
+.pick input:checked + span { background: var(--blue); border-color: var(--blue); color: var(--white); }
+.pick input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
+.coupon-tiebreaker { max-width: 520px; }
+.coupon-tiebreaker span { font-weight: 600; }
+.coupon-tiebreaker input { max-width: 140px; }
+.coupon-add { align-self: flex-start; }
+.tipset-summary { display: flex; flex-direction: column; gap: 14px; padding: 24px; border-radius: 8px; background: var(--soft); }
+.tipset-summary > p:first-child { display: flex; justify-content: space-between; align-items: center; margin: 0; font-size: 15px; font-weight: 600; }
+.tipset-summary > p:first-child strong { font-size: 24px; }
+.tipset-summary .button { justify-content: space-between; }
+
+.tipset-results { margin: 0 var(--gutter) 40px; }
+.tipset-results ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; list-style: none; margin: 0; padding: 0; }
+.tipset-results li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto 32px; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 6px; }
+.tipset-results li > div { display: flex; flex-direction: column; min-width: 0; }
+.tipset-results li strong { overflow: hidden; font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
+.tipset-results li span:not(.tipset-result-no):not(.tipset-outcome) { color: var(--muted); font-size: 12px; }
+.tipset-result-no { color: var(--muted); font-weight: 700; }
+.tipset-results b { font-variant-numeric: tabular-nums; }
+.tipset-outcome { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 4px; background: var(--soft); color: var(--muted); font: 800 18px/1 var(--display); }
+.tipset-results li.is-decided .tipset-outcome { background: var(--ink); color: var(--white); }
+
+.tipset-standings-tools { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 0 var(--gutter) 18px; }
+.tipset-search { width: min(100%, 320px); }
+.tipset-standings-tools .order-filters { margin: 0; }
+.tipset-standings-tools .order-filters span { margin-right: 6px; color: var(--muted); font-size: 13px; font-weight: 600; }
+.tipset-standings > .empty-state { margin: 0 var(--gutter); }
+.tipset-table th, .tipset-table td { padding: 12px 8px; }
+.tipset-table .pick-col { width: 38px; text-align: center; }
+.pick-cell { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 4px; background: var(--soft); font: 800 17px/1 var(--display); }
+.pick-cell.is-right { background: #e8f6ee; color: #157142; }
+.pick-cell.is-wrong { background: var(--red-tint); color: #9c202a; text-decoration: line-through; }
+.tipset-table td small { color: var(--muted); }
+.tipset-footnote { margin: 16px var(--gutter) 0; }
+
+.tipset-admin { display: flex; flex-direction: column; gap: 24px; }
+.tipset-admin > .admin-notice { margin-bottom: 0; }
+.tipset-admin-totals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+.tipset-admin-totals div { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; border-radius: 6px; background: var(--soft); }
+.tipset-admin-totals span { color: var(--muted); font-size: 12px; font-weight: 700; }
+.tipset-admin-tools { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.tipset-admin-tools .order-filters { margin: 0; }
+.tipset-admin .admin-orders-panel > .payment-review-note { margin-bottom: 20px; }
+.tipset-admin-tickets { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.tipset-admin-tickets li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.tipset-admin-ticket-main { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.tipset-admin-ticket-main strong { font-size: 14px; }
+.tipset-admin-ticket-main a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+.tipset-admin-picks { font: 700 14px ui-monospace, Menlo, monospace; letter-spacing: 1px; }
+.tipset-admin-ticket-actions { display: flex; align-items: center; gap: 4px; }
+.tipset-admin-ticket-actions button { padding: 7px 9px; border: 0; border-radius: 4px; background: transparent; color: var(--blue); cursor: pointer; font: 600 12px "DM Sans", Arial, sans-serif; }
+.tipset-admin-ticket-actions button:hover { background: var(--blue-tint); }
+.tipset-admin-ticket-actions button.is-danger { color: var(--red); }
+.tipset-admin-ticket-actions button.is-danger:hover { background: var(--red-tint); }
+.tipset-admin-results .admin-empty { padding-top: 0; }
+.tipset-admin-matches { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.tipset-admin-matches li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.tipset-admin-matches li > div { display: flex; flex-direction: column; }
+.tipset-admin-matches li > div span { color: var(--muted); font-size: 12px; }
+.tipset-score-form { display: flex; align-items: center; gap: 8px; }
+.tipset-score-form input { width: 64px; min-height: 40px; padding: 6px 8px; border: 1px solid #c9ced5; border-radius: 4px; font: 600 15px "DM Sans", Arial, sans-serif; text-align: center; }
+.tipset-score-form .button { min-height: 40px; padding: 0 12px; font-size: 11px; }
+
 /* ---------- Tablet ---------- */
 @media (max-width: 1080px) {
   .topbar nav a { padding: 10px 10px; font-size: 14px; }
@@ -658,6 +755,24 @@ footer {
   .admin-order-controls { align-items: flex-start; flex-direction: column; }
   .admin-toolbar nav { gap: 0; }
   .admin-toolbar nav button, .admin-signout { padding: 10px 8px; font-size: 13px; }
+  .tipset-pot { grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 28px; }
+  .pot-first { grid-column: 1 / -1; }
+  .pot-card { padding: 16px 18px; }
+  .coupon { padding: 22px 16px 18px; }
+  .coupon-contact { grid-template-columns: 1fr; }
+  .coupon-matches li { gap: 10px; }
+  .coupon-match-info strong { font-size: 17px; }
+  .pick-group { gap: 4px; }
+  .pick span { width: 40px; height: 40px; font-size: 18px; }
+  .coupon-add, .tipset-summary .button { width: 100%; justify-content: space-between; }
+  .tipset-summary { padding: 18px; }
+  .tipset-table th, .tipset-table td { padding: 10px 3px; }
+  .tipset-table th:first-child, .tipset-table td:first-child { padding-left: 0; }
+  .tipset-table th:last-child, .tipset-table td:last-child { padding-right: 0; }
+  .tipset-table td small { display: none; }
+  .tipset-table .pick-col { width: 23px; }
+  .pick-cell { width: 21px; height: 22px; font-size: 14px; }
+  .tipset-admin-totals { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {

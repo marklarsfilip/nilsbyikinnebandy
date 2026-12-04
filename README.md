@@ -41,6 +41,16 @@ Produktbilder laddas upp i den publika Supabase Storage-bucketen `merch-products
 
 Lagerantal hanteras per storleksvariant i admin. Vid migreringen fördelas befintligt produktlager jämnt mellan produktens storlekar, med eventuellt restantal på storlekarna i alfabetisk ordning, så att total lagermängd bevaras.
 
+## 50/50-tipset
+
+`/tipset` säljer tipslappar för Nilsby IK:s matcher efter nyår och `/tipset/stallning` visar verifierade lappar rättade match för match, med sök på förnamn. Schemat ligger i `supabase/migrations/20261204120000_tipset_5050.sql`, som också lägger in vårens omgång (50 kr per lapp, sju matcher, stänger när första matchen startar).
+
+- Besökaren fyller i en eller flera lappar med förnamn, efternamn, mobilnummer, 1/X/2 per match och utslagsfrågan (Nilsbys totala antal mål). RPC:n `submit_tipset_tickets` validerar och sparar lapparna som väntande och returnerar en köpkod som skrivs som Swish-meddelande till 123 516 13 77.
+- Under `/admin` → 50/50-tipset stäms köpen av mot Swish-kontot (kod, belopp, nummer) och verifieras eller avvisas, per lapp eller för hela köpet. Där fylls också matchresultaten i.
+- Bara verifierade lappar syns publikt, via `get_tipset_standings`, med förnamn och efternamnsinitial. Telefonnummer lämnar aldrig adminvyn.
+- Potten är 50 % av verifierade insatser men minst 2 000 kr till ettan och 500 kr till tvåan; när halva insatserna överstiger 2 500 kr växer båda priserna i samma proportion. Pris, andel och garantibelopp ändras i tabellen `tipset_rounds`.
+- Vid lika antal rätt avgör närmast gissning på Nilsbys totala mål. Är även den lika delar tipparna placering.
+
 ## Nästa steg
 
 1. Lägg in klubbens produkter, priser och lagersaldon via `/admin`.

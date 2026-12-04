@@ -2,8 +2,9 @@ import { Title, Meta } from "@solidjs/meta";
 import { For, Show, createSignal, onMount } from "solid-js";
 import type { Session } from "@supabase/supabase-js";
 import { supabase, type MerchOrderRow, type MerchProductRow } from "../lib/supabase";
+import { TipsetAdmin } from "../components/TipsetAdmin";
 
-type Section = "products" | "orders";
+type Section = "products" | "orders" | "tipset";
 type PaymentFilter = "all" | "pending" | "approved" | "rejected";
 
 const money = (amount: number) => new Intl.NumberFormat("sv-SE", { style: "currency", currency: "SEK", maximumFractionDigits: 0 }).format(amount);
@@ -263,9 +264,9 @@ export default function AdminPage() {
       <Meta name="robots" content="noindex,nofollow" />
       <main class="page-content admin-page">
         <section class="page-heading compact-heading">
-          <p class="eyebrow dark-eyebrow">NILSBY IK · BUTIK</p>
+          <p class="eyebrow dark-eyebrow">NILSBY IK · BUTIK &amp; TIPSET</p>
           <h1>ADMIN.</h1>
-          <p>Produkter, lager och beställningar.</p>
+          <p>Produkter, lager, beställningar och 50/50-tipset.</p>
         </section>
 
         <Show when={!checking()} fallback={<div class="empty-state-card"><h2>Kontrollerar åtkomst.</h2><p>Vänta lite.</p></div>}>
@@ -290,12 +291,17 @@ export default function AdminPage() {
                 <nav aria-label="Administration">
                   <button classList={{ "is-selected": section() === "products" }} onClick={() => { setSection("products"); void loadProducts(); }}>Produkter</button>
                   <button classList={{ "is-selected": section() === "orders" }} onClick={() => { setSection("orders"); void loadOrders(); }}>Beställningar</button>
+                  <button classList={{ "is-selected": section() === "tipset" }} onClick={() => setSection("tipset")}>50/50-tipset</button>
                 </nav>
                 <button class="admin-signout" onClick={signOut}>Logga ut</button>
               </header>
 
-              <Show when={notice()}><p class="admin-notice" role="status">{notice()}</p></Show>
-              <Show when={dataError()}><p class="admin-error" role="alert">{dataError()}</p></Show>
+              <Show when={section() !== "tipset" && notice()}><p class="admin-notice" role="status">{notice()}</p></Show>
+              <Show when={section() !== "tipset" && dataError()}><p class="admin-error" role="alert">{dataError()}</p></Show>
+
+              <Show when={section() === "tipset" && session()}>
+                {(currentSession) => <TipsetAdmin session={currentSession()} />}
+              </Show>
 
               <Show when={section() === "products"}>
                 <div class="admin-products-layout">

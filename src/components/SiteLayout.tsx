@@ -36,6 +36,7 @@ export function SiteHeader() {
         <A href="/tabell" activeClass="is-active">Tabell</A>
         <A href="/poangliga" activeClass="is-active">Poängliga</A>
         <A href="/merch" activeClass="is-active">Merch</A>
+        <A href="/tipset" activeClass="is-active">50/50-tipset</A>
       </nav>
       <A
         ref={(el: HTMLAnchorElement) => (cartLink = el)}
