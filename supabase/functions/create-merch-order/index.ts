@@ -42,6 +42,38 @@ Deno.serve(async (request: Request) => {
 
   if (!body || typeof body !== "object") return jsonResponse({ error: "Invalid request." }, 400, origin);
   const input = body as Record<string, unknown>;
+  const action = input.action;
+  if (action === "cancel" || action === "mark_paid") {
+    const orderId = typeof input.orderId === "string" ? input.orderId : "";
+    const requestId = typeof input.requestId === "string" ? input.requestId : "";
+    const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+    if (!uuidPattern.test(orderId) || !uuidPattern.test(requestId)) return jsonResponse({ error: "Ordern kunde inte hittas." }, 400, origin);
+
+    if (action === "cancel") {
+      const { data, error } = await supabase.from("orders")
+        .update({ payment_status: "rejected", order_status: "cancelled" })
+        .eq("id", orderId).eq("client_request_id", requestId).eq("payment_status", "pending")
+        .select("id").maybeSingle();
+      if (error) return jsonResponse({ error: "Betalningen kunde inte avbrytas just nu. Försök igen." }, 500, origin);
+      if (data) return jsonResponse({ ok: true }, 200, origin);
+      const existing = await supabase.from("orders").select("payment_status,order_status")
+        .eq("id", orderId).eq("client_request_id", requestId).maybeSingle();
+      if (existing.data?.payment_status === "rejected" && existing.data.order_status === "cancelled") return jsonResponse({ ok: true }, 200, origin);
+      return jsonResponse({ error: "Ordern kan inte avbrytas eftersom dess betalningsstatus redan har ändrats." }, 409, origin);
+    }
+
+    const { data, error } = await supabase.from("orders")
+      .update({ customer_marked_paid_at: new Date().toISOString() })
+      .eq("id", orderId).eq("client_request_id", requestId).eq("payment_status", "pending")
+      .is("customer_marked_paid_at", null).select("id").maybeSingle();
+    if (error) return jsonResponse({ error: "Vi kunde inte registrera din betalningsanmälan. Om du redan har swishat ska du inte betala igen." }, 500, origin);
+    if (data) return jsonResponse({ ok: true }, 200, origin);
+    const existing = await supabase.from("orders").select("payment_status,customer_marked_paid_at")
+      .eq("id", orderId).eq("client_request_id", requestId).maybeSingle();
+    if (existing.data?.payment_status === "pending" && existing.data.customer_marked_paid_at) return jsonResponse({ ok: true }, 200, origin);
+    return jsonResponse({ error: "Ordern kan inte markeras som betald eftersom dess status redan har ändrats." }, 409, origin);
+  }
+
   const name = typeof input.name === "string" ? input.name.trim() : "";
   const email = typeof input.email === "string" ? input.email.trim() : "";
   const phone = typeof input.phone === "string" ? input.phone.trim() : "";

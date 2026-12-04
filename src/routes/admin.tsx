@@ -72,7 +72,7 @@ export default function AdminPage() {
     setDataError("");
     const { data, error } = await supabase
       .from("orders")
-      .select("id,customer_name,customer_email,customer_phone,items,total_sek,payment_status,payment_approved_by,payment_confirmation_source,payment_approved_at,order_status,created_at")
+      .select("id,customer_name,customer_email,customer_phone,items,total_sek,payment_status,payment_approved_by,payment_confirmation_source,payment_approved_at,customer_marked_paid_at,order_status,created_at")
       .order("created_at", { ascending: false })
       .limit(100)
       .returns<MerchOrderRow[]>();
@@ -359,7 +359,7 @@ export default function AdminPage() {
                           <header class="admin-order-head"><div><p class="eyebrow dark-eyebrow">ORDER · {order.id.slice(0, 8).toUpperCase()}</p><h3>{order.customer_name}</h3><p>{dateTime(order.created_at)}</p></div><strong>{money(order.total_sek)}</strong></header>
                           <div class="admin-customer"><a href={`mailto:${order.customer_email}`}>{order.customer_email}</a><a href={`tel:${order.customer_phone}`}>{order.customer_phone}</a></div>
                           <ul class="admin-order-items"><For each={order.items}>{(item) => <li><span>{item.quantity} × {item.name}{item.size ? ` (${item.size})` : ""}</span><strong>{money(item.quantity * item.price)}</strong></li>}</For></ul>
-                          <div class="admin-order-controls"><div><span class={`admin-badge payment-${order.payment_status}`}>{order.payment_status === "approved" ? "Betald · manuellt bekräftad" : order.payment_status === "pending" ? "Inväntar Swish" : "Betalning avvisad"}</span><Show when={order.payment_approved_at}><small>Bekräftad {dateTime(order.payment_approved_at!)} </small></Show></div>
+                          <div class="admin-order-controls"><div><span class={`admin-badge payment-${order.payment_status}`}>{order.payment_status === "approved" ? "Betald · manuellt bekräftad" : order.payment_status === "pending" ? (order.customer_marked_paid_at ? "Kunden uppger betald · inväntar kontroll" : "Inväntar Swish") : "Betalning avvisad"}</span><Show when={order.payment_approved_at}><small>Bekräftad {dateTime(order.payment_approved_at!)} </small></Show><Show when={order.customer_marked_paid_at}><small>Kunden markerade betald {dateTime(order.customer_marked_paid_at!)} </small></Show></div>
                             <label>Orderstatus <select value={order.order_status} onChange={(event) => void changeOrderStatus(order, event.currentTarget.value as MerchOrderRow["order_status"])}><option value="new">Ny</option><option value="processing">Behandlas</option><option value="fulfilled">Levererad</option><option value="cancelled">Avbruten</option></select></label>
                           </div>
                           <Show when={order.payment_status === "pending"}><div class="admin-payment-actions"><button class="button button-blue" onClick={() => void changePayment(order, "approved")}>BEKRÄFTA BETALNING</button><button class="button button-light" onClick={() => void changePayment(order, "rejected")}>AVVISA OCH FRIGÖR LAGER</button></div></Show>

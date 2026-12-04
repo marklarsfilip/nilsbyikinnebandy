@@ -51,6 +51,7 @@ export type MerchOrderRow = {
   payment_approved_by: string | null;
   payment_confirmation_source: "manual" | "swish_api" | null;
   payment_approved_at: string | null;
+  customer_marked_paid_at: string | null;
   order_status: "new" | "processing" | "fulfilled" | "cancelled";
   created_at: string;
 };
